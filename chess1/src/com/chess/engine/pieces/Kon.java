@@ -24,10 +24,10 @@ public class Kon extends Figurka {
     public Collection<Tah> mozneTahy(final Doska doska) {
         final List<Tah> moznyTah = new ArrayList<>();
         int konecnePolicko;
-        int x = this.poloha / 8;
-        int y = this.poloha % 8;
-        int[] dx = { 2, 1, -1, -2, -2, -1, 1, 2 };
-        int[] dy = { 1, 2, 2, 1, -1, -2, -2, -1 };
+        final int x = this.poloha / 8;
+        final int y = this.poloha % 8;
+        final int[] dx = { 2, 1, -1, -2, -2, -1, 1, 2 };
+        final int[] dy = { 1, 2, 2, 1, -1, -2, -2, -1 };
         for (int i = 0; i < 8; i++) {
             int nextX = x + dx[i];
             int nextY = y + dy[i];

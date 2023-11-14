@@ -6,7 +6,7 @@ public abstract class Policko {
 
     protected final int poloha;
 
-    private static final Policko[] VOLNE_POLICKO = vsetkyVolnePolicka();
+    private static final Policko[] volnePolicka = vsetkyVolnePolicka();
 
     private static Policko[] vsetkyVolnePolicka() {
         Policko[] volnePolicko = new Policko[64];
@@ -18,7 +18,7 @@ public abstract class Policko {
 
 
     public static Policko novePolicko(final int poloha, final Figurka figurka) {
-        return figurka != null ? new ObsadenePolicko(poloha, figurka) : VOLNE_POLICKO[poloha];
+        return figurka != null ? new ObsadenePolicko(poloha, figurka) : volnePolicka[poloha];
     }
 
     private Policko(int poloha) {

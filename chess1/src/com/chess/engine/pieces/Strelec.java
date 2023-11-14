@@ -14,13 +14,10 @@ public class Strelec extends Figurka {
         super(poloha, farba);
     }
 
-    private static boolean moznaPozicia(int x, int y) {
-        return x >= 0 && x < 8 && y >= 0 && y < 8;
-    }
-
     @Override
     public Collection<Tah> mozneTahy(final Doska doska) {
         final List<Tah> moznyTah = new ArrayList<>();
+        int konecnePolicko;
         int x = this.poloha / 8;
         int y = this.poloha % 8;
         int[] dx = { 1, 1, -1, -1 };
@@ -32,15 +29,17 @@ public class Strelec extends Figurka {
                 if (nextX >= 0 && nextX < 8 && nextY >= 0 && nextY < 8) {
                     int v = nextX * 8 + nextY;
                     if (v >= 0 && v < 64) {
-                        if (moznaPozicia(nextX, nextY)) {
-                            int konecnePolicko = nextX * 8 + nextY;
-                            Policko vyslednePolicko = doska.getPolicko(konecnePolicko);
-                            Figurka figurka = vyslednePolicko.getFigurka();
-                            if (vyslednePolicko.volne()) {
-                                moznyTah.add(new Tah.NormalnyTah(doska, this, konecnePolicko));
-                            } else if (this.farba != figurka.getFarba()) {
-                                moznyTah.add(new Tah.UtocnyTah(doska, this, konecnePolicko, figurka));
-                            }
+                        konecnePolicko = nextX * 8 + nextY;
+                        Policko vyslednePolicko = doska.getPolicko(konecnePolicko);
+                        Figurka figurka = vyslednePolicko.getFigurka();
+                        if (vyslednePolicko.volne()) {
+                            moznyTah.add(new Tah.NormalnyTah(doska, this, konecnePolicko));
+                        } else if (this.farba != figurka.getFarba()) {
+                            moznyTah.add(new Tah.UtocnyTah(doska, this, konecnePolicko, figurka));
+                            j = 8;
+                        }
+                        else {
+                            j = 8;
                         }
                     }
                 }
