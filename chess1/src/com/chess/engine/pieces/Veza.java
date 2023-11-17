@@ -10,14 +10,14 @@ import java.util.Collection;
 import java.util.List;
 
 public class Veza extends Figurka {
-    Veza(int poloha, Farba farba) {
+    public Veza(final Farba farba, final int poloha) {
         super(poloha, farba);
     }
 
     @Override
     public Collection<Tah> mozneTahy(final Doska doska) {
         final List<Tah> moznyTah = new ArrayList<>();
-        int konecnePolicko;
+        int konecnePolicko = 0;
         int x = this.poloha / 8;
         int y = this.poloha % 8;
         int[] dx = { 1, -1, 1, -1 };
@@ -46,5 +46,10 @@ public class Veza extends Figurka {
             }
         }
         return moznyTah;
+    }
+    
+    @Override
+    public String toString() {
+        return typFigurky.VEZA.toString();
     }
 }

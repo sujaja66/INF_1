@@ -4,6 +4,8 @@ import com.chess.engine.Farba;
 import com.chess.engine.board.Doska;
 import com.chess.engine.board.Policko;
 import com.chess.engine.board.Tah;
+import com.chess.engine.board.Tah.NormalnyTah;
+import com.chess.engine.board.Tah.UtocnyTah;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -12,7 +14,7 @@ import java.util.List;
 import static com.chess.engine.board.Tah.*;
 
 public class Kon extends Figurka {
-    Kon(int poloha, Farba farba) {
+    public Kon(final Farba farba,final int poloha) {
         super(poloha, farba);
     }
 
@@ -46,6 +48,11 @@ public class Kon extends Figurka {
 
 
         return moznyTah;
+    }
+
+    @Override
+    public String toString() {
+        return typFigurky.KON.toString();
     }
 
 }

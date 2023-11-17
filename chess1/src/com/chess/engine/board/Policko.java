@@ -36,6 +36,11 @@ public abstract class Policko {
         }
 
         @Override
+        public String toString(){
+            return "-";
+        }
+
+        @Override
         public boolean volne() {
             return true;
         }
@@ -49,6 +54,12 @@ public abstract class Policko {
     public static final class ObsadenePolicko extends Policko {
 
         private final Figurka figurka;
+
+        @Override
+        public String toString(){
+            return getFigurka().getFarba().biely() ? getFigurka().toString().toLowerCase() :
+                    getFigurka().toString().toLowerCase();
+        }
 
         private ObsadenePolicko(int poloha, Figurka figurka) {
             super(poloha);

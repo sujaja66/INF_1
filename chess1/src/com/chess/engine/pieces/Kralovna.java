@@ -10,7 +10,7 @@ import java.util.Collection;
 import java.util.List;
 
 public class Kralovna extends Figurka {
-    Kralovna(int poloha, Farba farba) {
+    public Kralovna(final Farba farba, final int poloha) {
         super(poloha, farba);
     }
 
@@ -47,5 +47,10 @@ public class Kralovna extends Figurka {
             }
         }
         return moznyTah;
+    }
+    
+    @Override
+    public String toString() {
+        return typFigurky.KRALOVNA.toString();
     }
 }

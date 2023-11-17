@@ -10,7 +10,7 @@ import java.util.Collection;
 import java.util.List;
 
 public class Strelec extends Figurka {
-    Strelec(int poloha, Farba farba) {
+    public Strelec(final Farba farba, final int poloha) {
         super(poloha, farba);
     }
 
@@ -46,5 +46,10 @@ public class Strelec extends Figurka {
             }
         }
         return moznyTah;
+    }
+    
+    @Override
+    public String toString() {
+        return typFigurky.STRELEC.toString();
     }
 }

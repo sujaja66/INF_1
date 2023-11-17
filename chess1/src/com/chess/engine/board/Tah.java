@@ -21,7 +21,7 @@ public abstract class Tah {
     }
 
     public static final class UtocnyTah extends Tah {
-        final Figurka vyhodenaFigurka;
+        private final Figurka vyhodenaFigurka;
 
         public UtocnyTah(final Doska doska, final Figurka figurka, final int cielovaPoloha,
                 final Figurka vyhodenaFigurka) {
@@ -31,7 +31,7 @@ public abstract class Tah {
     }
 
     public static final class PromoteTah extends Tah {
-        final Figurka novaFigurka;
+        private final Figurka novaFigurka;
 
         public PromoteTah(final Doska doska, final Figurka figurka, final int cielovaPoloha,
                 final Figurka novaFigurka) {

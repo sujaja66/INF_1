@@ -10,7 +10,7 @@ import java.util.Collection;
 import java.util.List;
 
 public class Pesiak extends Figurka {
-    Pesiak(int poloha, Farba farba) {
+    public Pesiak(final Farba farba, final int poloha) {
         super(poloha, farba);
     }
 
@@ -104,5 +104,10 @@ public class Pesiak extends Figurka {
         //     }
         // }
         return moznyTah;
+    }
+    
+    @Override
+    public String toString() {
+        return typFigurky.PESIAK.toString();
     }
 }
