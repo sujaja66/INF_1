@@ -11,7 +11,7 @@ import java.util.List;
 
 public class Strelec extends Figurka {
     public Strelec(final Farba farba, final int poloha) {
-        super(poloha, farba);
+        super(TypFigurky.STRELEC, poloha, farba);
     }
 
     @Override
@@ -47,7 +47,12 @@ public class Strelec extends Figurka {
         }
         return moznyTah;
     }
-    
+
+    @Override
+    public Strelec posunutaFigurka(final Tah tah) {
+        return new Strelec(tah.getPosunutaFigurka().getFarba(), tah.getPosunutaFigurka().polohaFigurky());
+    }
+
     @Override
     public String toString() {
         return typFigurky.STRELEC.toString();

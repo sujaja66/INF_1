@@ -7,15 +7,15 @@ import com.chess.engine.board.Tah;
 import java.util.Collection;
 
 public abstract class Figurka {
-
+    protected final TypFigurky typFigurky;
     protected final int poloha;
     protected final Farba farba;
 
-    Figurka(final int poloha, final Farba farba) {
+    Figurka(final TypFigurky typFigurky, final int poloha, final Farba farba) {
         this.farba = farba;
         this.poloha = poloha;
+        this.typFigurky = typFigurky;
     }
-
     public int polohaFigurky() {
         return this.poloha;
     }
@@ -24,16 +24,53 @@ public abstract class Figurka {
         return this.farba;
     }
 
+    public TypFigurky getTypFigurky(){
+        return this.typFigurky;
+    }
+
     public abstract Collection<Tah> mozneTahy(final Doska doska);
 
-    public enum typFigurky {
+    public abstract Figurka posunutaFigurka(Tah tah); 
 
-        PESIAK("P"), KON("N"), VEZA("R"),
-        STRELEC("B"), KRAL("K"), KRALOVNA("Q");
+    public enum TypFigurky {
+
+        PESIAK("P") {
+            @Override
+            public boolean kral(){
+                return false;
+            }
+        }
+        , KON("N") {
+            @Override
+            public boolean kral() {
+                return false;
+            }
+        }, VEZA("R") {
+            @Override
+            public boolean kral() {
+                return false;
+            }
+        },
+        STRELEC("B") {
+            @Override
+            public boolean kral() {
+                return false;
+            }
+        }, KRAL("K") {
+            @Override
+            public boolean kral() {
+                return true;
+            }
+        }, KRALOVNA("Q") {
+            @Override
+            public boolean kral() {
+                return false;
+            }
+        };
 
         private String figurka;
 
-        typFigurky(final String figurka) {
+        TypFigurky(final String figurka) {
             this.figurka = figurka;
         }
         
@@ -41,8 +78,8 @@ public abstract class Figurka {
     public String toString() {
         return this.figurka;
     }
+        public abstract boolean kral();
     }
 
-    
 
 }

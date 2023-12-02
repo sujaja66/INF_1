@@ -11,7 +11,7 @@ import java.util.List;
 
 public class Veza extends Figurka {
     public Veza(final Farba farba, final int poloha) {
-        super(poloha, farba);
+        super(TypFigurky.VEZA, poloha, farba);
     }
 
     @Override
@@ -47,7 +47,13 @@ public class Veza extends Figurka {
         }
         return moznyTah;
     }
-    
+
+    @Override
+    public Veza posunutaFigurka(Tah tah) {
+        return new Veza(tah.getPosunutaFigurka().getFarba(), tah.getPosunutaFigurka().polohaFigurky());
+
+    }
+
     @Override
     public String toString() {
         return typFigurky.VEZA.toString();

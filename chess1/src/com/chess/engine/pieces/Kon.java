@@ -15,7 +15,7 @@ import static com.chess.engine.board.Tah.*;
 
 public class Kon extends Figurka {
     public Kon(final Farba farba,final int poloha) {
-        super(poloha, farba);
+        super(TypFigurky.KON, poloha, farba);
     }
 
     private static boolean moznaPozicia(int x, int y) {
@@ -48,6 +48,12 @@ public class Kon extends Figurka {
 
 
         return moznyTah;
+    }
+
+    @Override
+    public Kon posunutaFigurka(Tah tah) {
+        return new Kon(tah.getPosunutaFigurka().getFarba(), tah.getPosunutaFigurka().polohaFigurky());
+
     }
 
     @Override

@@ -11,7 +11,7 @@ import java.util.List;
 
 public class Kral extends Figurka {
     public Kral(final Farba farba, final int poloha) {
-        super(poloha, farba);
+        super(TypFigurky.KRAL, poloha, farba);
     }
 
     @Override
@@ -48,7 +48,13 @@ public class Kral extends Figurka {
         }
         return moznyTah;
     }
-    
+
+    @Override
+    public Kral posunutaFigurka(Tah tah) {
+        return new Kral(tah.getPosunutaFigurka().getFarba(), tah.getPosunutaFigurka().polohaFigurky());
+
+    }
+
     @Override
     public String toString() {
         return typFigurky.KRAL.toString();

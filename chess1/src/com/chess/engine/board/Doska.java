@@ -1,6 +1,9 @@
 package com.chess.engine.board;
 
 import com.chess.engine.Farba;
+import com.chess.engine.hrac.BielyHrac;
+import com.chess.engine.hrac.CiernyHrac;
+import com.chess.engine.hrac.Hrac;
 import com.chess.engine.pieces.*;
 
 import java.util.*;
@@ -11,6 +14,10 @@ public class Doska {
     private final Collection<Figurka> bieleFigurky;
     private final Collection<Figurka> cierneFigurky;
 
+    private final BielyHrac bielyHrac;
+    private final CiernyHrac ciernyHrac;
+    private final Hrac hracNaTahu;
+
 
     private Doska(Hra hra){
         this.doska = vytvorDosku(hra);
@@ -19,6 +26,22 @@ public class Doska {
 
         final Collection<Tah> tahBiely = mozneTahy(this.bieleFigurky);
         final Collection<Tah> tahCierny = mozneTahy(this.cierneFigurky);
+
+        this.bielyHrac = new BielyHrac(this, mozneTahy(bieleFigurky), mozneTahy(cierneFigurky));
+        this.ciernyHrac = new CiernyHrac(this, mozneTahy(bieleFigurky), mozneTahy(cierneFigurky));
+        this.hracNaTahu = hra.nasledujuciTah. vyberHraca(this.bielyHrac, this.ciernyHrac);
+    }
+    
+    public Hrac bielyHrac(){
+        return this.bielyHrac;
+    }
+    
+    public Hrac ciernyHrac(){
+        return this.ciernyHrac; 
+    }
+
+    public Hrac hracNaTahu(){
+        return this.hracNaTahu;
     }
 
     @Override
@@ -98,6 +121,15 @@ public class Doska {
         hra.setNasledujuciTah(Farba.BIELY);
         return hra.hra();
     }
+
+    public Collection<Figurka> getCierneFigurky() {
+        return this.cierneFigurky;
+    }
+
+    public Collection<Figurka> getBieleFigurky() {
+        return this.bieleFigurky;
+    }
+
     public static class Hra {
 
         Map<Integer, Figurka> rozlozenieDosky;

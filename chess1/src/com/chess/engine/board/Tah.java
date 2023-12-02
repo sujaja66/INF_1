@@ -4,9 +4,9 @@ import com.chess.engine.pieces.Figurka;
 
 public abstract class Tah {
 
-    private final Doska doska;
-    private final Figurka figurka;
-    private final int cielovaPoloha;
+     final Doska doska;
+     final Figurka figurka;
+     final int cielovaPoloha;
 
     public Tah(final Doska doska, final Figurka figurka, final int cielovaPoloha) {
         this.doska = doska;
@@ -14,9 +14,35 @@ public abstract class Tah {
         this.figurka = figurka;
     }
 
+    public int vyslednepolicko() {
+        return this.cielovaPoloha;
+    }
+
+    public abstract Doska spravTah();
+
+    public Figurka getPosunutaFigurka(){
+        return this.figurka;
+    }
+
     public static final class NormalnyTah extends Tah {
         public NormalnyTah(final Doska doska, final Figurka figurka, final int cielovaPoloha) {
             super(doska, figurka, cielovaPoloha);
+        }
+
+        @Override
+        public Doska spravTah() {
+            final Doska.Hra hra = new Doska.Hra();
+            for(final Figurka figurka: this.doska.hracNaTahu().aktivneFigurky()){
+                if(!this.figurka.equals(figurka)){
+                    hra.nastavFigurky(figurka);
+                }
+            }
+            for(final Figurka figurka : this.doska.hracNaTahu().getOponent().aktivneFigurky()){
+                hra.nastavFigurky(figurka);
+            }
+            hra.nastavFigurky(this.figurka.posunutaFigurka(this));
+            hra.setNasledujuciTah(this.doska.hracNaTahu().getOponent().getFarba());
+            return hra.hra();
         }
     }
 
@@ -28,6 +54,11 @@ public abstract class Tah {
             super(doska, figurka, cielovaPoloha);
             this.vyhodenaFigurka = vyhodenaFigurka;
         }
+
+        @Override
+        public Doska spravTah() {
+            return null;
+        }
     }
 
     public static final class PromoteTah extends Tah {
@@ -37,6 +68,11 @@ public abstract class Tah {
                 final Figurka novaFigurka) {
             super(doska, figurka, cielovaPoloha);
             this.novaFigurka = novaFigurka;
+        }
+
+        @Override
+        public Doska spravTah() {
+            return null;
         }
     }
 
@@ -50,6 +86,11 @@ public abstract class Tah {
             this.novaFigurka = novaFigurka;
             this.vyhodenaFigurka = vyhodenaFigurka;
         }
+
+        @Override
+        public Doska spravTah() {
+            return null;
+        }
     }
 
     public static final class EnPassant extends Tah {
@@ -61,5 +102,9 @@ public abstract class Tah {
             this.vyhodenaFigurka = vyhodedenFigurka;
         }
 
+        @Override
+        public Doska spravTah() {
+            return null;
+        }
     }
 }
