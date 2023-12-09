@@ -34,7 +34,7 @@ public abstract class Hrac {
         return List.copyOf(utocneTahy);
     }
 
-    private Collection<Tah> MozneTahy() {
+    public Collection<Tah> MozneTahy() {
         return List.copyOf(mozneTahy);
     }
 

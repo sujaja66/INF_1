@@ -6,6 +6,7 @@ import com.chess.engine.board.Tah;
 import com.chess.engine.pieces.Figurka;
 
 import java.util.Collection;
+import java.util.List;
 
 public class BielyHrac extends Hrac {
     public BielyHrac(Doska doska, Collection<Tah> bieleMozneTahy, Collection<Tah> ciernemozneTahy) {
@@ -26,5 +27,9 @@ public class BielyHrac extends Hrac {
     @Override
     public Hrac getOponent() {
         return this.doska.ciernyHrac();
+    }
+
+    public Collection<Tah> mozneTahy() {
+        return List.copyOf(mozneTahy);
     }
 }

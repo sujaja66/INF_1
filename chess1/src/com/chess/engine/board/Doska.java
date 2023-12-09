@@ -22,14 +22,14 @@ public class Doska {
     private Doska(Hra hra){
         this.doska = vytvorDosku(hra);
         this.bieleFigurky = getFigurky(this.doska, Farba.BIELY);
-        this.cierneFigurky = getFigurky(this.doska, Farba.BIELY);
+        this.cierneFigurky = getFigurky(this.doska, Farba.CIERNY);
 
         final Collection<Tah> tahBiely = mozneTahy(this.bieleFigurky);
         final Collection<Tah> tahCierny = mozneTahy(this.cierneFigurky);
 
         this.bielyHrac = new BielyHrac(this, mozneTahy(bieleFigurky), mozneTahy(cierneFigurky));
         this.ciernyHrac = new CiernyHrac(this, mozneTahy(bieleFigurky), mozneTahy(cierneFigurky));
-        this.hracNaTahu = hra.nasledujuciTah. vyberHraca(this.bielyHrac, this.ciernyHrac);
+        this.hracNaTahu = hra.nasledujuciTah.vyberHraca(this.bielyHrac, this.ciernyHrac);
     }
     
     public Hrac bielyHrac(){
@@ -128,6 +128,15 @@ public class Doska {
 
     public Collection<Figurka> getBieleFigurky() {
         return this.bieleFigurky;
+    }
+
+    public Collection<Tah> getTahy()  {
+
+        List<Tah> tahy = new ArrayList<>();
+        tahy.addAll(this.bielyHrac.mozneTahy());
+        tahy.addAll(this.ciernyHrac.mozneTahy());
+
+        return Collections.unmodifiableCollection(tahy);
     }
 
     public static class Hra {
