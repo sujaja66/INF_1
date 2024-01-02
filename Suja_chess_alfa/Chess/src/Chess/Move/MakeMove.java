@@ -16,4 +16,8 @@ public class MakeMove {
     public MoveStatus getStatus() {
         return this.status;
     }
+
+    public Board getBoard() {
+        return this.newBoard;
+    }
 }

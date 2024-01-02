@@ -118,6 +118,11 @@ public class Board {
         return moves;
     }
 
+    public Collection<Move> getPieceMoves(final Piece piece) {
+        
+        return piece.getMoves(this);
+    }
+
     public Collection<Move> getAllMoves() {
         final List<Move> moves = new ArrayList<>();
         moves.addAll(this.whitePlayer.getMoves());
