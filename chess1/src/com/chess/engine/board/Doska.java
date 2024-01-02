@@ -31,7 +31,7 @@ public class Doska {
         this.ciernyHrac = new CiernyHrac(this, mozneTahy(bieleFigurky), mozneTahy(cierneFigurky));
         this.hracNaTahu = hra.nasledujuciTah.vyberHraca(this.bielyHrac, this.ciernyHrac);
     }
-    
+    //done
     public Hrac bielyHrac(){
         return this.bielyHrac;
     }
@@ -42,6 +42,43 @@ public class Doska {
 
     public Hrac hracNaTahu(){
         return this.hracNaTahu;
+    }
+
+    private static List<Policko> vytvorDosku(final Hra hra) {
+        final Policko[] policko = new Policko[64];
+        for (int i = 0; i < 64; i++) {
+            policko[i] = Policko.novePolicko(i, hra.rozlozenieDosky.get(i));
+        }
+        return List.of(policko);
+    }
+
+    public static Doska setFigurky(){
+        final Hra hra = new Hra();
+        hra.nastavFigurky(new Veza(Farba.BIELY, 56));
+        hra.nastavFigurky(new Kon(Farba.BIELY, 57));
+        hra.nastavFigurky(new Strelec(Farba.BIELY, 58));
+        hra.nastavFigurky(new Kral(Farba.BIELY, 59));
+        hra.nastavFigurky(new Kralovna(Farba.BIELY, 60));
+        hra.nastavFigurky(new Strelec(Farba.BIELY, 61));
+        hra.nastavFigurky(new Kon(Farba.BIELY, 62));
+        hra.nastavFigurky(new Veza(Farba.BIELY, 63));
+        for(int i = 0; i < 8; i++){
+            hra.nastavFigurky(new Pesiak(Farba.BIELY, 48 + i));
+        }
+
+        hra.nastavFigurky(new Veza(Farba.CIERNY, 0));
+        hra.nastavFigurky(new Kon(Farba.CIERNY, 1));
+        hra.nastavFigurky(new Strelec(Farba.CIERNY, 2));
+        hra.nastavFigurky(new Kral(Farba.CIERNY, 3));
+        hra.nastavFigurky(new Kralovna(Farba.CIERNY, 4));
+        hra.nastavFigurky(new Strelec(Farba.CIERNY, 5));
+        hra.nastavFigurky(new Kon(Farba.CIERNY, 6));
+        hra.nastavFigurky(new Veza(Farba.CIERNY, 7));
+        for(int i = 0; i < 8; i++){
+            hra.nastavFigurky(new Pesiak(Farba.CIERNY, i + 8));
+        }
+        hra.setNasledujuciTah(Farba.BIELY);
+        return hra.hra();
     }
 
     @Override
@@ -83,43 +120,6 @@ public class Doska {
 
     public Policko getPolicko(final int poloha){
         return doska.get(poloha);
-    }
-
-    private static List<Policko> vytvorDosku(final Hra hra) {
-        final Policko[] policko = new Policko[64];
-        for (int i = 0; i < 64; i++) {
-            policko[i] = Policko.novePolicko(i, hra.rozlozenieDosky.get(i));
-        }
-        return List.of(policko);
-    }
-
-    public static Doska setFigurky(){
-        final Hra hra = new Hra();
-        hra.nastavFigurky(new Veza(Farba.BIELY, 56));
-        hra.nastavFigurky(new Kon(Farba.BIELY, 57));
-        hra.nastavFigurky(new Strelec(Farba.BIELY, 58));
-        hra.nastavFigurky(new Kral(Farba.BIELY, 59));
-        hra.nastavFigurky(new Kralovna(Farba.BIELY, 60));
-        hra.nastavFigurky(new Strelec(Farba.BIELY, 61));
-        hra.nastavFigurky(new Kon(Farba.BIELY, 62));
-        hra.nastavFigurky(new Veza(Farba.BIELY, 63));
-        for(int i = 0; i < 8; i++){
-            hra.nastavFigurky(new Pesiak(Farba.BIELY, 48 + i));
-        }
-
-        hra.nastavFigurky(new Veza(Farba.CIERNY, 0));
-        hra.nastavFigurky(new Kon(Farba.CIERNY, 1));
-        hra.nastavFigurky(new Strelec(Farba.CIERNY, 2));
-        hra.nastavFigurky(new Kral(Farba.CIERNY, 3));
-        hra.nastavFigurky(new Kralovna(Farba.CIERNY, 4));
-        hra.nastavFigurky(new Strelec(Farba.CIERNY, 5));
-        hra.nastavFigurky(new Kon(Farba.CIERNY, 6));
-        hra.nastavFigurky(new Veza(Farba.CIERNY, 7));
-        for(int i = 0; i < 8; i++){
-            hra.nastavFigurky(new Pesiak(Farba.CIERNY, i + 8));
-        }
-        hra.setNasledujuciTah(Farba.BIELY);
-        return hra.hra();
     }
 
     public Collection<Figurka> getCierneFigurky() {

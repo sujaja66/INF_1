@@ -44,4 +44,9 @@ public class Queen extends Piece {
         }
         return possibleMove;
     }
+    
+    @Override
+    public String toString() {
+        return this.color.toString() + this.piecType.toString();
+    }
 }

@@ -17,7 +17,7 @@ public class Pawn extends Piece {
         int finalPosition;
         int dx[];
         int dy[];
-        int direction = this.getColor().direction();
+        int direction = this.getColor().getDirection();
         Square finalAttackSquare1;
         Square finalAttackSquare2;
         int x = this.position / 8;
@@ -88,5 +88,10 @@ public class Pawn extends Piece {
         }
         // TODO EnPassant
         return posibleMove;
+    }
+    
+    @Override
+    public String toString() {
+        return this.color.toString() + this.piecType.toString();
     }
 }

@@ -46,4 +46,9 @@ public class King extends Piece {
         }
         return posibleMove;
     }
+
+    @Override
+    public String toString() {
+        return this.color.toString() + this.piecType.toString();
+    }
 }

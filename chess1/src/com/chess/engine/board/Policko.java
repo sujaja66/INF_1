@@ -29,6 +29,10 @@ public abstract class Policko {
 
     public abstract Figurka getFigurka();
 
+
+
+
+
     public static final class VolnePolicko extends Policko {
 
         private VolnePolicko(final int poloha) {
@@ -50,6 +54,10 @@ public abstract class Policko {
             return null;
         }
     }
+
+
+
+
 
     public static final class ObsadenePolicko extends Policko {
 

@@ -45,4 +45,9 @@ public class Bishop extends Piece {
         }
         return moznyTah;
     }
+
+    @Override
+    public String toString() {
+        return this.color.toString() + this.piecType.toString();
+    }
 }

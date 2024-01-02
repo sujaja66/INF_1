@@ -16,7 +16,7 @@ public abstract class Piece {
         this.piecType = piecType;
     }
 
-    public int piecePosition() {
+    public int getPosition() {
         return this.position;
     }
 
@@ -28,5 +28,13 @@ public abstract class Piece {
         return this.piecType;
     }
 
-    public abstract Collection<Move> moves(Board board);
+    public abstract Collection<Move> moves(final Board board);
+    
+    public abstract String toString();
+
+    public Piece getMovedPiece(Move move) {
+        return null;
+    }
+
+
 }
