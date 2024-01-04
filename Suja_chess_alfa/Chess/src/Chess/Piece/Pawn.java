@@ -12,6 +12,7 @@ public class Pawn extends Piece {
     }
 
     //TODO: chyba mi promote tah
+    //TODO: enpassant
     @Override
     public Collection<Move> getMoves(Board board) {
         final List<Move> posibleMove = new ArrayList<>();
@@ -26,7 +27,7 @@ public class Pawn extends Piece {
         int direction = this.getColor().getDirection();
         final int x = position % 8;
         final int y = position / 8;
-        if (y == 1 || y == 6) {
+        if ((y == 1 || y == 6) && board.getSquare(position + 8 * direction).isFree()) {
             dy = 2;
             nextY = y + dy * direction;
             if (nextY >= 0 && nextY < 8) {
@@ -34,7 +35,7 @@ public class Pawn extends Piece {
                 finalSquare = board.getSquare(finalPosition);
                 if (finalPosition >= 0 && finalPosition < 64) {
                     if (finalSquare.isFree()) {
-                        posibleMove.add(new BasicMove(board, this, finalPosition));
+                        posibleMove.add(new Move(board, this, finalPosition, null, null));
                     }
                 }
             }
@@ -46,21 +47,21 @@ public class Pawn extends Piece {
             finalSquare = board.getSquare(finalPosition);
             if (finalPosition >= 0 && finalPosition < 64) {
                 if (finalSquare.isFree()) {
-                    posibleMove.add(new BasicMove(board, this, finalPosition));
+                    posibleMove.add(new Move(board, this, finalPosition, null, null));
                 }
                 if (x + 1 < 8) {
                     finalAttackSquare1 = board.getSquare(finalPosition + 1);
                     if (!finalAttackSquare1.isFree()) {
                         if (this.color != finalAttackSquare1.getPiece().getColor()) {
-                            posibleMove.add(new AttackMove(board, this, finalPosition, finalAttackSquare1.getPiece()));
-
+                            posibleMove.add(new Move(board, this, finalAttackSquare1.getPosition(), finalAttackSquare1.getPiece(), null));
                         }
                     }
-                } else if (x - 1 >= 0) {
+                } 
+                if (x - 1 >= 0) {
                     finalAttackSquare2 = board.getSquare(finalPosition - 1);
                     if (!finalAttackSquare2.isFree()) {
                         if (this.color != finalAttackSquare2.getPiece().getColor()) {
-                            posibleMove.add(new AttackMove(board, this, finalPosition, finalAttackSquare2.getPiece()));
+                            posibleMove.add(new Move(board, this, finalAttackSquare2.getPosition(), finalAttackSquare2.getPiece(), null));
 
                         }
                     }

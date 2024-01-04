@@ -8,18 +8,21 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-
 public class Menu extends JPanel {
     private JLabel menu;
     private JButton newGame;
     private final Window window;
+    private JLabel timer1;
+    private JLabel timer2;
+    private JLabel player1;
+    private JLabel player2;
 
     Menu(final Window window) {
         this.setLayout(null);
         text();
         button();
         this.setVisible(true);
-        this.window = window;
+        this.window = window;;
     }
 
     public void text() {
@@ -36,8 +39,15 @@ public class Menu extends JPanel {
     private void button() {
         this.newGame = new JButton();
         this.newGame.setText("New Game");
-        this.newGame.addActionListener(event -> this.window.startGame());   //TODO: add timer, hide button
+        this.newGame.addActionListener(event -> startGame());
         this.newGame.setBounds(0, 200, 200, 200);
         this.add(newGame);
+    }
+
+    public void startGame() {
+        this.removeAll();
+        revalidate();
+        repaint();
+        this.window.startGame();
     }
 }

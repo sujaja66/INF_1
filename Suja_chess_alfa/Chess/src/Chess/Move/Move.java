@@ -1,40 +1,23 @@
 package Chess.Move;
 
 import Chess.Board.Board;
+import Chess.Board.Game;
 import Chess.Piece.Piece;
 
-public abstract class Move {
-    protected final Board board;
-    protected final Piece piece;
-    protected final int finalPosition;
+public class Move {
+    private final Board board;
+    private final Piece movingPiece;
+    private final Piece takenPiece;
+    private final Piece newPiece;
+    private final int finalPosition;
 
-    Move(final Board board, final Piece piece, final int finalPosition){
+    public Move(final Board board, final Piece movingPiece, final int finalPosition, final Piece takenPiece,
+            final Piece newPiece) {
         this.board = board;
-        this.piece = piece;
+        this.movingPiece = movingPiece;
         this.finalPosition = finalPosition;
-    }
-
-
-    //TODO: zbavit sa tychto metod
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + this.piece.getPosition();
-        result = prime * result + this.piece.hashCode();
-        return result;
-    }
-
-    @Override
-    public boolean equals(final Object other) {
-        if(this == other){
-            return true;
-        }
-        if(!(other instanceof Move)){
-            return false;
-        }
-        final Move otherMove = (Move) other;
-        return getFinalPosition() == otherMove.getFinalPosition() && getMovedPiece().equals(otherMove.getMovedPiece());
+        this.takenPiece = takenPiece;
+        this.newPiece = newPiece;
     }
 
     public int getFinalPosition() {
@@ -42,26 +25,40 @@ public abstract class Move {
     }
 
     public Piece getMovedPiece() {
-        return this.piece;
+        return this.movingPiece;
     }
 
     public int getPossOfMovedPiece() {
-        return this.piece.getPosition();
-    }
-
-    public boolean isAttack() {
-        return false;
-    }
-
-    public boolean isCastle() {
-        return false;
+        return this.movingPiece.getPosition();
     }
 
     public Piece getTakenPiece() {
-        return null;
+        return takenPiece;
     }
 
-    public abstract Board execute();
+    public Board execute() { // TODO: promote
+        final Game game = new Game();
+        game.setCurrentPlayer(this.board.getCurrentPlayer().getOponent().getColor());
+        if (takenPiece != null) {
+            for (final Piece piece : this.board.getActivePieces()) {
+                if (this.takenPiece.equals(piece)) {
+                    game.removePiece(takenPiece);
+                }
+            }
+        }
+        for (final Piece piece : this.board.getActivePieces()) {
+            if (this.movingPiece.equals(piece)) {
+                game.setPiece(piece.movePiece(this));
 
-      //todo game and makeMove() - probably in board class, but idk
+                game.setPiece(piece.movePiece(this));
+                piece.setMoved();
+            } else if (!piece.equals(this.takenPiece)) {
+                game.setPiece(piece);
+            }
+        }
+
+        return game.setGame();
+
+    }
+
 }

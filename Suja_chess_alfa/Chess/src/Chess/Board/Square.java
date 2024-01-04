@@ -6,33 +6,30 @@ import java.util.Map;
 
 import Chess.Piece.*;
 
-public abstract class Square {
+public class Square {
     private int position;
-    private static final Map<Integer, FreeSquare> freesquares = freesquares();
+    private Piece piece;
 
-    Square(final int position) {
+    public Square(final int position, final Piece piece) {
         this.position = position;
+        this.piece = piece;
     }
 
-    private static Map<Integer, FreeSquare> freesquares() {
-        final Map<Integer, FreeSquare> freeSquares = new HashMap<>();
-        for (int i = 0; i < 64; i++) {
-                freeSquares.put(i, new FreeSquare(i));
-        }
-        return freeSquares;
+    public void setPiece(final Piece piece) {
+        this.piece = piece;
     }
 
-    public static Square newSquare(final int position, final Piece piece) {
-        if (piece != null)
-            return new OccupiedSquare(position, piece);
-        return freesquares.get(position);
-    }
 
     public int getPosition(){
         return this.position;
     }
 
-    public abstract boolean isFree();
+    public boolean isFree(){
+        return this.piece == null;
+    };
 
-    public abstract Piece getPiece();
+    public Piece getPiece()
+    {
+        return this.piece;
+    }
 }

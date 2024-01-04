@@ -30,9 +30,9 @@ public class Queen extends Piece {
                         Square finalSquare = board.getSquare(finalPosition);
                         Piece piece = finalSquare.getPiece();
                         if (finalSquare.isFree()) {
-                            possibleMove.add(new BasicMove(board, this, finalPosition));
+                            possibleMove.add(new Move(board, this, finalPosition, null, null));
                         } else if (this.color != piece.getColor()) {
-                            possibleMove.add(new AttackMove(board, this, finalPosition, piece));
+                            possibleMove.add(new Move(board, this, finalPosition, finalSquare.getPiece(), null));
                             j = 8;
                         } else {
                             j = 8;

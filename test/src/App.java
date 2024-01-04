@@ -1,6 +1,6 @@
 public class App {
     public static void main(String[] args) throws Exception {
-        getMovesrook(51, 44, false);
+        getMoves(51, 44, true);
     }
 
     public static void getMoves(int position, int otherpiece, boolean otherpieceisenemy) {

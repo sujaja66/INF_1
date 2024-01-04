@@ -32,9 +32,9 @@ public class Bishop extends Piece {
                         Square finalSquare = board.getSquare(finalPosition);
                         Piece figurka = finalSquare.getPiece();
                         if (finalSquare.isFree()) {
-                            posibleMoves.add(new BasicMove(board, this, finalPosition));
+                            posibleMoves.add(new Move(board, this, finalPosition, null, null));
                         } else if (this.color != figurka.getColor()) {
-                            posibleMoves.add(new AttackMove(board, this, finalPosition, figurka));
+                            posibleMoves.add(new Move(board, this, finalPosition, finalSquare.getPiece(), null));
                             j = 8;
                         } else {
                             j = 8;

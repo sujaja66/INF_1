@@ -5,19 +5,30 @@ import Chess.Board.Board;
 public class MakeMove {
     final Board newBoard;
     final Move move;
-    final MoveStatus status;
+    final boolean legalMove;
 
-    public MakeMove(final Board board, final Move move, final MoveStatus status){
+    public MakeMove(final Board board, final Move move, final boolean legalMove){
         this.newBoard = board;
         this.move = move;
-        this.status = status;
+        this.legalMove = legalMove;
     }
 
-    public MoveStatus getStatus() {
-        return this.status;
+    public boolean getIfIsLegal() {
+        return this.legalMove;
     }
 
     public Board getBoard() {
         return this.newBoard;
     }
+
+    public static Move createMove(final Board board, final int currentPosition, final int finalPosition) {
+        for (final Move move : board.getAllMoves()) {
+            if (move.getPossOfMovedPiece() == currentPosition && move.getFinalPosition() == finalPosition) {
+                return move;
+            }
+        }
+        return new Move(null, null, 0, null, null) {
+        };
+    }
+
 }

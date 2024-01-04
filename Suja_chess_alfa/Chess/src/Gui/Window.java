@@ -14,7 +14,6 @@ import javax.swing.*;
 import Chess.Board.*;
 import Chess.Move.*;
 import Chess.Piece.*;
-import Chess.Player.*;
 
 public class Window {
     private Square sourceSquare;
@@ -33,7 +32,7 @@ public class Window {
     private static final Dimension sizeOfWindow = new Dimension(800, 600);
     private static final Dimension sizeOfBoard = new Dimension(600, 600);
     private static final Dimension sizeOfSquare = new Dimension(75, 75);
-    private static final String piecePath = "../Assets/";
+    private static final String piecePath = "Assets/";
 
     public Window() {
         this.game = new JFrame("Chess");
@@ -108,43 +107,26 @@ public class Window {
                 @Override
                 public void mouseClicked(final MouseEvent e) {
                     if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
-                        System.out.println("Left" + ID);
-
                         if (sourceSquare == null) {
                             sourceSquare = chessBoard.getSquare(ID);
                             movedPiece = sourceSquare.getPiece();
-                            if (movedPiece != null) {
-                                setColorOfPickedSquare(sourceSquare.getPosition());
-                                for (final Move move : chessBoard.getPieceMoves(movedPiece)) {
-                                    setColorPossibleMove(move.getFinalPosition());
-                                }
-                            } else {
+                            if (movedPiece == null || movedPiece.getColor() != chessBoard.getCurrentPlayer().getColor()) {
                                 sourceSquare = null;
+                                movedPiece = null;
                             }
                         } else {
                             destinationSquare = chessBoard.getSquare(ID);
-                            final Move newMove = MoveFactory.createMove(chessBoard, sourceSquare.getPosition(),
+                            final Move newMove = MakeMove.createMove(chessBoard, sourceSquare.getPosition(),
                                     destinationSquare.getPosition());
-                            final MakeMove makeMove = chessBoard.getCurrentPlayer().makeMove(newMove);
-                            if (makeMove.getStatus().isDone()) {
+                            final MakeMove makeMove = chessBoard.makeMove(newMove);
+                            if (makeMove.getIfIsLegal()) {
                                 chessBoard = makeMove.getBoard();
-                            }
-                            setColorBack(sourceSquare.getPosition());
-                            setColorOfPickedSquare(sourceSquare.getPosition());
-                            for (final Move move : chessBoard.getPieceMoves(movedPiece)) {
-                                setColorBack(move.getFinalPosition());
                             }
                             sourceSquare = null;
                             destinationSquare = null;
                             movedPiece = null;
                         }
-
-                    } else if (e.getButton() == java.awt.event.MouseEvent.BUTTON3) {
-                        System.out.println("Right" + ID);
-                        sourceSquare = null;
-                        destinationSquare = null;
-                        movedPiece = null;
-                    }
+                    } 
                     SwingUtilities.invokeLater(new Runnable() {
                         @Override
                         public void run() {
@@ -174,43 +156,36 @@ public class Window {
         }
 
         public void setColor() {
+
             int row = this.ID / 8;
             if (this.ID % 2 == 0 && row % 2 == 0 || this.ID % 2 != 0 && row % 2 != 0) {
                 setBackground(colorDarkSquare);
             } else {
                 setBackground(colorLightSquare);
             }
-        }
-
-        public void setColorOfPickedSquare(int id) {
-            int row = id / 8;
-            if (id % 2 == 0 && row % 2 == 0 || id % 2 != 0 && row % 2 != 0) {
-                setBackground(colorDarkPickedSquare);
-            } else {
-                setBackground(colorLightPickedSquare);
-            }
-        }
-
-        public void setColorBack(int id) {
-            int row = id / 8;
-            if (id % 2 == 0 && row % 2 == 0 || id % 2 != 0 && row % 2 != 0) {
-                setBackground(colorDarkSquare);
-            } else {
-                setBackground(colorLightSquare);
-            }
-        }
-
-        public void setColorPossibleMove(final int id) {
-            int row = id / 8;
-            if (id % 2 == 0 && row % 2 == 0 || id % 2 != 0 && row % 2 != 0) {
-                setBackground(colorDarkPossiblePossition);
-            } else {
-                setBackground(colorLightPossiblePossition);
+            if (movedPiece != null) {
+                if (this.ID == movedPiece.getPosition()) {
+                    if (this.ID % 2 == 0 && row % 2 == 0 || this.ID % 2 != 0 && row % 2 != 0) {
+                        setBackground(colorDarkPickedSquare);
+                    } else {
+                        setBackground(colorLightPickedSquare);
+                    }
+                }
+                for (final Move move : chessBoard.getPieceMoves(movedPiece)) {
+                    if (move.getFinalPosition() == this.ID) {
+                        if (this.ID % 2 == 0 && row % 2 == 0 || this.ID % 2 != 0 && row % 2 != 0) {
+                            setBackground(colorDarkPossiblePossition);
+                        } else {
+                            setBackground(colorLightPossiblePossition);
+                        }
+                    }
+                }
             }
         }
 
         public void setPiece(final Board board) {
             this.removeAll();
+            if(board.getSquare(ID) != null){
             if (!board.getSquare(this.ID).isFree()) {
                 try {
                     final BufferedImage pieceIcon = ImageIO.read(new File(piecePath +
@@ -220,7 +195,7 @@ public class Window {
                 } catch (IOException e) {
                     System.out.println("Error: " + e);
                 }
-            }
+            }}
         }
     }
 }

@@ -32,9 +32,9 @@ public class King extends Piece {
                         Square finalSquare = board.getSquare(finalPosition);
                         Piece piece = finalSquare.getPiece();
                         if (finalSquare.isFree()) {
-                            posibleMove.add(new BasicMove(board, this, finalPosition));
+                            posibleMove.add(new Move(board, this, finalPosition, null, null));
                         } else if (this.color != piece.getColor()) {
-                            posibleMove.add(new AttackMove(board, this, finalPosition, piece));
+                            posibleMove.add(new Move(board, this, finalPosition, finalSquare.getPiece(), null));
                             j = 2;
                         } else {
                             j = 2;
@@ -59,6 +59,7 @@ public class King extends Piece {
     public Piece movePiece(final Move move) {
         return new King(move.getMovedPiece().getColor(), move.getFinalPosition());
     }
+    
     @Override
     public String toString() {
         return this.color.toString() + this.pieceType.toString();

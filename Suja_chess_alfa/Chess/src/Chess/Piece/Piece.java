@@ -13,7 +13,7 @@ public abstract class Piece {
     protected boolean moved;
     private final int hashCode;
 
-    Piece(PieceType piecType, int position, Color color) {
+    public Piece(PieceType piecType, int position, Color color) {
         this.color = color;
         this.position = position;
         this.pieceType = piecType;
@@ -37,26 +37,6 @@ public abstract class Piece {
 
     public PieceType getPieceType() {
         return this.pieceType;
-    }
-
-
-    //TODO: zbavit sa tychto metod
-    @Override
-    public boolean equals(final Object other) {
-        if (this == other) {
-            return true;
-        }
-        if (!(other instanceof Piece)) {
-            return false; 
-        }
-        final Piece otherPiece = (Piece) other;
-        return this.position == otherPiece.getPosition() && this.pieceType == otherPiece.getPieceType() && this.color == otherPiece.getColor();
-    }
-
-    @Override
-    public int hashCode() {
-        
-        return this.hashCode;
     }
 
     public abstract Collection<Move> getMoves(final Board board);

@@ -29,9 +29,9 @@ public class Rook extends Piece {
                         finalPosition = nextX * 8 + nextY;
                         Square finalSquare = board.getSquare(finalPosition);
                         if (finalSquare.isFree()) {
-                            possibleMove.add(new BasicMove(board, this, finalPosition));
+                            possibleMove.add(new Move(board, this, finalPosition, null, null));
                         } else if (this.color != finalSquare.getPiece().getColor()) {
-                            possibleMove.add(new AttackMove(board, this, finalPosition, finalSquare.getPiece()));
+                            possibleMove.add(new Move(board, this, finalPosition, finalSquare.getPiece(), null));
                             j = 8;
                         } else {
                             j = 8;

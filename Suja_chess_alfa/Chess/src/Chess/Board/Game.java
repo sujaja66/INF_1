@@ -20,7 +20,11 @@ public class Game {
 
     public Board setGame() {
         return new Board(this);
+    }
 
+    public Game removePiece(final Piece piece) {
+        this.pieceLayout.remove(piece.getPosition());
+        return this;
     }
 
     public Map<Integer, Piece> getPiece() {

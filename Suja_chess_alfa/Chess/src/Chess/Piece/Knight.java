@@ -27,9 +27,9 @@ public class Knight extends Piece {
                 Square finalSquare = board.getSquare(finalPosition);
                 Piece piece = finalSquare.getPiece();
                 if (finalSquare.isFree()) {
-                    posibleMove.add(new BasicMove(board, this, finalPosition));
+                    posibleMove.add(new Move(board, this, finalPosition, null, null));
                 } else if (this.color != piece.getColor()) {
-                    posibleMove.add(new AttackMove(board, this, finalPosition, piece));
+                    posibleMove.add(new Move(board, this, finalPosition, finalSquare.getPiece(), null));
                 }
             }
         }
