@@ -33,6 +33,7 @@ public class Window {
     private static final Dimension sizeOfBoard = new Dimension(600, 600);
     private static final Dimension sizeOfSquare = new Dimension(75, 75);
     private static final String piecePath = "Assets/";
+    private int mouseReleasedID;
 
     public Window() {
         this.game = new JFrame("Chess");
@@ -110,7 +111,8 @@ public class Window {
                         if (sourceSquare == null) {
                             sourceSquare = chessBoard.getSquare(ID);
                             movedPiece = sourceSquare.getPiece();
-                            if (movedPiece == null || movedPiece.getColor() != chessBoard.getCurrentPlayer().getColor()) {
+                            if (movedPiece == null
+                                    || movedPiece.getColor() != chessBoard.getCurrentPlayer().getColor()) {
                                 sourceSquare = null;
                                 movedPiece = null;
                             }
@@ -126,7 +128,7 @@ public class Window {
                             destinationSquare = null;
                             movedPiece = null;
                         }
-                    } 
+                    }
                     SwingUtilities.invokeLater(new Runnable() {
                         @Override
                         public void run() {
@@ -137,19 +139,54 @@ public class Window {
 
                 @Override
                 public void mouseEntered(final MouseEvent e) {
+                    mouseReleasedID = ID;
                 }
 
                 @Override
                 public void mouseExited(final MouseEvent e) {
                 }
 
-                // TODO: implement dragMethod
                 @Override
                 public void mousePressed(final MouseEvent e) {
+                    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
+                        if (sourceSquare == null) {
+                            sourceSquare = chessBoard.getSquare(ID);
+                            movedPiece = sourceSquare.getPiece();
+                            if (movedPiece == null
+                                    || movedPiece.getColor() != chessBoard.getCurrentPlayer().getColor()) {
+                                sourceSquare = null;
+                                movedPiece = null;
+                            }
+                        }
+                    }
+                    SwingUtilities.invokeLater(new Runnable() {
+                        @Override
+                        public void run() {
+                            board.draw(chessBoard);
+                        }
+                    });
                 }
 
                 @Override
                 public void mouseReleased(final MouseEvent e) {
+                    if ((sourceSquare != null)) {
+                        destinationSquare = chessBoard.getSquare(mouseReleasedID);
+                        final Move newMove = MakeMove.createMove(chessBoard, sourceSquare.getPosition(),
+                                destinationSquare.getPosition());
+                        final MakeMove makeMove = chessBoard.makeMove(newMove);
+                        if (makeMove.getIfIsLegal()) {
+                            chessBoard = makeMove.getBoard();
+                        }
+                        sourceSquare = null;
+                        destinationSquare = null;
+                        movedPiece = null;
+                    }
+                    SwingUtilities.invokeLater(new Runnable() {
+                        @Override
+                        public void run() {
+                            board.draw(chessBoard);
+                        }
+                    });
                 }
 
             });
@@ -185,17 +222,18 @@ public class Window {
 
         public void setPiece(final Board board) {
             this.removeAll();
-            if(board.getSquare(ID) != null){
-            if (!board.getSquare(this.ID).isFree()) {
-                try {
-                    final BufferedImage pieceIcon = ImageIO.read(new File(piecePath +
-                            board.getSquare(this.ID).getPiece().toString() + ".png"));
+            if (board.getSquare(ID) != null) {
+                if (!board.getSquare(this.ID).isFree()) {
+                    try {
+                        final BufferedImage pieceIcon = ImageIO.read(new File(piecePath +
+                                board.getSquare(this.ID).getPiece().toString() + ".png"));
 
-                    add(new JLabel(new ImageIcon(pieceIcon)));
-                } catch (IOException e) {
-                    System.out.println("Error: " + e);
+                        add(new JLabel(new ImageIcon(pieceIcon)));
+                    } catch (IOException e) {
+                        System.out.println("Error: " + e);
+                    }
                 }
-            }}
+            }
         }
     }
 }
