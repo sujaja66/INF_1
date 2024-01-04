@@ -8,6 +8,9 @@ import Chess.Piece.*;
 import Chess.Player.*;
 import Chess.Move.*;
 
+/**
+ * Reprezentuje šachovú dosku.
+ */
 public class Board {
 
     private final List<Square> board;
@@ -19,6 +22,7 @@ public class Board {
     private final Collection<Move> blackMoves;
     private final Player currentPlayer;
 
+    
     public Board(Game game) {
         this.board = newBoard(game);
         this.whitePieces = getActivePieces(this.board, Color.WHITE);
@@ -28,13 +32,6 @@ public class Board {
         this.whitePlayer = new WhitePlayer(this, whiteMoves, blackMoves);
         this.blackPlayer = new BlackPlayer(this, blackMoves, whiteMoves);
         this.currentPlayer = game.getCurrentPlayer().choosePlayer(this.whitePlayer, this.blackPlayer);
-    }
-
-    
-    public void piecesToString(Collection<Piece> pieces) {
-        for (Piece piece : pieces) {
-            System.out.println(piece.toString());
-        }
     }
 
     public MakeMove makeMove(final Move move) {
@@ -101,7 +98,6 @@ public class Board {
 
     public Collection<Piece> getActivePieces() {
         final List<Piece> activePieces = new ArrayList<>();
-        
         activePieces.addAll(this.whitePieces);
         activePieces.addAll(this.blackPieces);
         return activePieces;
@@ -116,7 +112,6 @@ public class Board {
     }
 
     public Collection<Move> getPieceMoves(final Piece piece) {
-        
         return piece.getMoves(this);
     }
 
@@ -146,14 +141,14 @@ public class Board {
 
     public Player getPlayer(final Color color) {
         if (color == Color.WHITE)
-        return this.blackPlayer;
+            return this.blackPlayer;
         return this.whitePlayer;
     }
 
     public Player getCurrentPlayer() {
         return this.currentPlayer;
     }
-    
+
     @Override
     public String toString() {
         for (int i = 0; i < 64; i++) {
@@ -167,7 +162,6 @@ public class Board {
                 ;
             }
         }
-    
         return "";
     }
 }
