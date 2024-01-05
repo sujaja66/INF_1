@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="e31636b5-16fb-4251-aa34-80980ba5aa54" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/bin/Chess/Board/Color.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/Chess/Board/Color.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/Chess/Board/Game.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/Chess/Board/Game.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/Chess/Move/AttackMove.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/Chess/Move/AttackMove.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/Chess/Piece/Pawn.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/Chess/Piece/Pawn.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/Chess/Player/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/Chess/Player/Player.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/Gui/Window$WindowBoard.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/Gui/Window$WindowBoard.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/Gui/Window$WindowSquare$1$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/Gui/Window$WindowSquare$1$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/Gui/Window$WindowSquare$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/Gui/Window$WindowSquare$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/Gui/Window$WindowSquare.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/Gui/Window$WindowSquare.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/Gui/Window.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/Gui/Window.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Chess/Board/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Chess/Board/Game.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Chess/Move/AttackMove.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Chess/Move/AttackMove.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Chess/Piece/Pawn.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Chess/Piece/Pawn.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Chess/Player/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/src/Chess/Player/Player.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Chess/Player/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Chess/Player/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Gui/Window$WindowBoard.class" beforeDir="false" afterPath="$PROJECT_DIR$/src/Gui/Window$WindowBoard.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Gui/Window$WindowSquare$1$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/src/Gui/Window$WindowSquare$1$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Gui/Window$WindowSquare$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/src/Gui/Window$WindowSquare$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Gui/Window$WindowSquare.class" beforeDir="false" afterPath="$PROJECT_DIR$/src/Gui/Window$WindowSquare.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Gui/Window.class" beforeDir="false" afterPath="$PROJECT_DIR$/src/Gui/Window.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Gui/Window.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Gui/Window.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../test/bin/App.class" beforeDir="false" afterPath="$PROJECT_DIR$/../../test/bin/App.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../test/src/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../test/src/App.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CodeStyleSettingsInfer">
+    <option name="done" value="true" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectCodeStyleSettingsMigration">
+    <option name="version" value="2" />
+  </component>
+  <component name="ProjectId" id="2aQ4fNfdppaavm3EyRUPorAWGOH" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "last_opened_file_path": "/home/jaroslav/GIT/INF_1/INF_1/Suja_chess_alfa/Chess"
+  }
+}]]></component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e31636b5-16fb-4251-aa34-80980ba5aa54" name="Changes" comment="" />
+      <created>1704237571145</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1704237571145</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
