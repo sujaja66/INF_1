@@ -12,6 +12,8 @@ public abstract class Player {
     protected final King king;
     protected final Collection<Move> moves = new ArrayList<>();
     private final boolean isInCheck;
+    private boolean isCheckMate;
+    private boolean isStaleMate;
 
     Player(Board board, Collection<Move> moves, Collection<Move> oponentMoves) {
         this.board = board;
@@ -41,7 +43,6 @@ public abstract class Player {
         return this.isInCheck;
     }
 
-    //TODO: checkmate
     public boolean isChesckMate() {
         return this.isInCheck && !hasMoves();
     }
@@ -52,10 +53,10 @@ public abstract class Player {
 
     private boolean hasMoves() {
         for (final Move move : this.moves) {
-            if (this.moves.contains(move))
+            if (!move.execute().getCurrentPlayer().getOponent().isCheck()) {
                 return true;
+            }
         }
-
         return false;
     }
 

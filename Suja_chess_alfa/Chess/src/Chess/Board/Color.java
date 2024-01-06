@@ -28,6 +28,11 @@ public enum Color {
         public Player getOponent(WhitePlayer whitePlayer, BlackPlayer blackPlayer) {
             return whitePlayer;
         }
+
+        @Override
+        public String toStringEndGame(){
+            return "Cierny";
+        }
     },
     WHITE {
         @Override
@@ -54,11 +59,17 @@ public enum Color {
         public Player getOponent(WhitePlayer whitePlayer, BlackPlayer blackPlayer) {
             return blackPlayer;
         }
+
+        @Override
+        public String toStringEndGame(){
+            return "Biely";
+        }
     };
 
     private int direction;
     private String name;
     private String nameMini;
+    private String nameEnd;
 
     private Color() {
         this.direction = getDirection();
@@ -76,6 +87,10 @@ public enum Color {
 
     public String toStringMini(){
         return this.nameMini;
+    }
+
+    public String toStringEndGame(){
+        return this.nameEnd;
     }
 
     public abstract Player choosePlayer(final WhitePlayer whitePlayer, final BlackPlayer blackPlayer);

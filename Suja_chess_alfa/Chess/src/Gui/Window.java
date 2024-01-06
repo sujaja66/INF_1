@@ -1,26 +1,39 @@
 package Gui;
 
-import java.awt.*;
+import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.event.*;
-import java.awt.image.*;
-import java.io.*;
-import java.util.*;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
-import javax.imageio.*;
-import javax.swing.*;
+import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JLayeredPane;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
-import Chess.Board.*;
-import Chess.Move.*;
-import Chess.Piece.*;
+import Chess.Board.Board;
+import Chess.Board.Square;
+import Chess.Move.MakeMove;
+import Chess.Move.Move;
+import Chess.Piece.Piece;
 
 public class Window {
     private Square sourceSquare;
     private Square destinationSquare;
     private Piece movedPiece;
     private final JFrame game;
-    private final WindowBoard board;
+    private WindowBoard board;
     private Board chessBoard;
     private final Menu menu;
     private final Color colorLightSquare = new Color(230, 240, 240);
@@ -53,8 +66,20 @@ public class Window {
         this.game.repaint();
     }
 
+    public void newGame() {
+        this.chessBoard = Board.startingPosition();
+        this.board = new WindowBoard();
+        this.game.add(this.board, BorderLayout.WEST);
+        final List<WindowSquare> squares = this.board.getSquares();
+        for (final WindowSquare square : squares) {
+            square.startGame();
+        }
+        this.game.revalidate();
+        this.game.repaint();
+    }
+
     public void startGame() {
-        List<WindowSquare> squares = this.board.getSquares();
+        final List<WindowSquare> squares = this.board.getSquares();
         for (final WindowSquare square : squares) {
             square.startGame();
         }
@@ -76,6 +101,23 @@ public class Window {
 
         public void draw(final Board board) {
             removeAll();
+            if (board.getCurrentPlayer().isChesckMate()) {
+                menu.endGame(board);
+                for (final WindowSquare square : squares) {
+                    square.setColor();
+                    square.setPiece(board);
+                    add(square);
+                    square.removeMouseListener();
+                }
+            } else if (board.getCurrentPlayer().isStaleMate()) {
+                menu.endGame(board);
+                for (final WindowSquare square : squares) {
+                    square.setColor();
+                    square.setPiece(board);
+                    add(square);
+                    square.removeMouseListener();
+                }
+            }
             for (final WindowSquare square : squares) {
                 square.setColor();
                 square.setPiece(board);
@@ -83,6 +125,7 @@ public class Window {
             }
             validate();
             repaint();
+
         }
 
         public List<WindowSquare> getSquares() {
@@ -93,17 +136,20 @@ public class Window {
 
     public class WindowSquare extends JPanel {
         private final int ID;
+        private final MouseListener mListener;
 
         WindowSquare(final WindowBoard board, final int id) {
             super(new GridBagLayout());
             this.ID = id;
             setPreferredSize(sizeOfSquare);
             setColor();
+            if (this.ID % 8 == 0) {
+                setNumberCoordinates();
+            } else if (this.ID / 8 == 7) {
+                setCharCoordinates();
+            }
             setPiece(chessBoard);
-        }
-
-        public void startGame() {
-            addMouseListener(new MouseListener() {
+            mListener = new MouseListener() {
 
                 @Override
                 public void mouseClicked(final MouseEvent e) {
@@ -189,47 +235,83 @@ public class Window {
                     });
                 }
 
-            });
+            };
+
+        }
+
+        public void startGame() {
+            this.addMouseListener(mListener);
+        }
+
+        public void removeMouseListener() {
+            for (final MouseListener mouseListener : getMouseListeners()) {
+                removeMouseListener(mouseListener);
+            }
         }
 
         public void setColor() {
 
-            int row = this.ID / 8;
+            final int row = this.ID / 8;
             if (this.ID % 2 == 0 && row % 2 == 0 || this.ID % 2 != 0 && row % 2 != 0) {
-                setBackground(colorDarkSquare);
-            } else {
                 setBackground(colorLightSquare);
+            } else {
+                setBackground(colorDarkSquare);
             }
             if (movedPiece != null) {
                 if (this.ID == movedPiece.getPosition()) {
                     if (this.ID % 2 == 0 && row % 2 == 0 || this.ID % 2 != 0 && row % 2 != 0) {
-                        setBackground(colorDarkPickedSquare);
-                    } else {
                         setBackground(colorLightPickedSquare);
+                    } else {
+                        setBackground(colorDarkPickedSquare);
                     }
                 }
                 for (final Move move : chessBoard.getPieceMoves(movedPiece)) {
                     if (move.getFinalPosition() == this.ID) {
-                        if (this.ID % 2 == 0 && row % 2 == 0 || this.ID % 2 != 0 && row % 2 != 0) {
-                            setBackground(colorDarkPossiblePossition);
-                        } else {
-                            setBackground(colorLightPossiblePossition);
+                        if (!move.execute().getCurrentPlayer().getOponent().isCheck()) {
+                            if (this.ID % 2 == 0 && row % 2 == 0 || this.ID % 2 != 0 && row % 2 != 0) {
+                                setBackground(colorLightPossiblePossition);
+                            } else {
+                                setBackground(colorDarkPossiblePossition);
+                            }
                         }
                     }
                 }
             }
         }
 
+        public void setNumberCoordinates() {
+            final JLabel numberLabel = new JLabel();
+            numberLabel.setText(""  + (this.ID / 8 + 1));
+            numberLabel.setFont(new Font("Calibri", Font.BOLD, 20));
+            numberLabel.setBackground(Color.BLACK);
+            numberLabel.setBounds(50, 50, 200, 100);
+            add(numberLabel);
+        }
+
+        public void setCharCoordinates() {
+            final char[] letters = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'};
+            final JLabel charLabel = new JLabel();
+            charLabel.setText(""  + letters[this.ID % 8]);
+            charLabel.setFont(new Font("Calibri", Font.BOLD, 20));
+            charLabel.setBackground(Color.BLACK);
+            charLabel.setBounds(50, 50, 200, 100);
+            add(charLabel);
+        }
+
+
+
         public void setPiece(final Board board) {
             this.removeAll();
+            final JLayeredPane layeredPane = new JLayeredPane();
+            layeredPane.setBounds(0, 0, 200, 100);
+
             if (board.getSquare(ID) != null) {
                 if (!board.getSquare(this.ID).isFree()) {
                     try {
                         final BufferedImage pieceIcon = ImageIO.read(new File(piecePath +
                                 board.getSquare(this.ID).getPiece().toString() + ".png"));
-
                         add(new JLabel(new ImageIcon(pieceIcon)));
-                    } catch (IOException e) {
+                    } catch (final IOException e) {
                         System.out.println("Error: " + e);
                     }
                 }

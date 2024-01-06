@@ -21,6 +21,10 @@ public class MakeMove {
         return this.newBoard;
     }
 
+    public Move getMove() {
+        return this.move;
+    }
+
     public static Move createMove(final Board board, final int currentPosition, final int finalPosition) {
         for (final Move move : board.getAllMoves()) {
             if (move.getPossOfMovedPiece() == currentPosition && move.getFinalPosition() == finalPosition) {
