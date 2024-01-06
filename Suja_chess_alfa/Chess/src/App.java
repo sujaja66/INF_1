@@ -1,11 +1,14 @@
-import Chess.Board.Board;
-import Gui.Window;
+/**
+ * Main metoda aplikácie.
+ * Vytvára objekt okna na zobrazenie šachovnice.
+ * 
+ * @author Jaroslav Suja
+ * @version 1.2
+ */
+import gui.Window;
 
 public class App {
-    public static void main(String[] args) throws Exception {
-        // Board board = Board.startingPosition();
-        // System.out.println(board);
-
-        Window window = new Window();
+    public static void main(final String[] args) throws Exception {
+        final Window window = new Window();
     }
 }

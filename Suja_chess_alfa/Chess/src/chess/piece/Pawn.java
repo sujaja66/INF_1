@@ -1,0 +1,110 @@
+package chess.piece;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+import chess.board.Board;
+import chess.board.Color;
+import chess.board.Square;
+import chess.move.Move;
+
+/**
+ * Trieda reprezentuje figúru Pešiaka v šachovej hre.
+ */
+public class Pawn extends Piece {
+    /**
+     * Konštruktor pre vytvorenie Pešiaka s danou farbou a pozíciou..
+     * 
+     * @param color    farba pesiaka
+     * @param position pozícia pesiaka
+     */
+    public Pawn(final Color color, final int position) {
+        super(PieceType.PAWN, position, color);
+    }
+
+    /**
+     * @param board šachová doska
+     * @return možné ťahy pesiaka
+     */
+    @Override
+    public Collection<Move> getMoves(final Board board) {
+        final List<Move> posibleMove = new ArrayList<>();
+        int finalPosition;
+        int dy;
+        int nextY;
+        Square finalSquare;
+        Square finalAttackSquare1;
+        Square finalAttackSquare2;
+        final int direction = this.getColor().getDirection();
+        final int x = position % 8;
+        final int y = position / 8;
+        if ((y == 1 || y == 6) && board.getSquare(position + 8 * direction).isFree()) {
+            dy = 2;
+            nextY = y + dy * direction;
+            if (nextY >= 0 && nextY < 8) {
+                finalPosition = nextY * 8 + x;
+                finalSquare = board.getSquare(finalPosition);
+                if (finalPosition >= 0 && finalPosition < 64) {
+                    if (finalSquare.isFree()) {
+                        posibleMove.add(new Move(board, this, finalPosition, null, null));
+                    }
+                }
+            }
+        }
+        dy = 1;
+        nextY = y + dy * direction;
+        if (nextY >= 0 && nextY < 8) {
+            finalPosition = nextY * 8 + x;
+            finalSquare = board.getSquare(finalPosition);
+            if (finalPosition >= 0 && finalPosition < 64) {
+                if (finalSquare.isFree()) {
+                    posibleMove.add(new Move(board, this, finalPosition, null, null));
+                }
+                if (x + 1 < 8) {
+                    finalAttackSquare1 = board.getSquare(finalPosition + 1);
+                    if (!finalAttackSquare1.isFree()) {
+                        if (this.color != finalAttackSquare1.getPiece().getColor()) {
+                            posibleMove.add(new Move(board, this, finalAttackSquare1.getPosition(), finalAttackSquare1.getPiece(), null));
+                        }
+                    }
+                } 
+                if (x - 1 >= 0) {
+                    finalAttackSquare2 = board.getSquare(finalPosition - 1);
+                    if (!finalAttackSquare2.isFree()) {
+                        if (this.color != finalAttackSquare2.getPiece().getColor()) {
+                            posibleMove.add(new Move(board, this, finalAttackSquare2.getPosition(), finalAttackSquare2.getPiece(), null));
+
+                        }
+                    }
+                }
+            }
+        }
+        return posibleMove;
+    }
+
+    /**
+     * @param move ťah pesiaka
+     * @return nový Pešiak po vykonaní ťahu
+     */
+    @Override
+    public Piece movePiece(final Move move) {
+        return new Pawn(move.getMovedPiece().getColor(), move.getFinalPosition());
+    }
+
+    /**
+     * @return textová reprezentácia figúry Pešiak
+     */
+    @Override
+    public String toString() {
+        return this.color.toString() + this.pieceType.toString();
+    }
+
+    /**
+     * @return skrátená textová reprezentácia figúry Pešiak
+     */
+    @Override
+    public String toStringMini() {
+        return this.color.toStringMini() + this.pieceType.toStringMini();
+    }
+}
