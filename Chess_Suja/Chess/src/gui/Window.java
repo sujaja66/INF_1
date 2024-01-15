@@ -51,7 +51,7 @@ public class Window {
     private static final Dimension sizeOfWindow = new Dimension(800, 600);
     private static final Dimension sizeOfBoard = new Dimension(600, 600);
     private static final Dimension sizeOfSquare = new Dimension(75, 75);
-    private static final String piecePath = "Assets/";
+    private static final String piecePath = "Chess/src/Assets/";
     private int mouseReleasedid;
 
     /**
