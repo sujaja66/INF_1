@@ -24,6 +24,15 @@ public class Queen extends Piece {
     }
 
     /**
+     * @param move ťah kráľovnej
+     * @return nová kráľovná po vykonaní ťahu
+     */
+    @Override
+    public Piece movePiece(final Move move) {
+        return new Queen(move.getMovedPiece().getColor(), move.getFinalPosition());
+    }
+
+    /**
      * @param board šachová doska
      * @return možné ťahy Kráľovnej
      */
@@ -59,15 +68,6 @@ public class Queen extends Piece {
             }
         }
         return possibleMove;
-    }
-    
-    /**
-     * @param move ťah kráľovnej
-     * @return nová kráľovná po vykonaní ťahu
-     */
-    @Override
-    public Piece movePiece(final Move move) {
-        return new Queen(move.getMovedPiece().getColor(), move.getFinalPosition());
     }
 
     /**

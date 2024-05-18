@@ -22,6 +22,15 @@ public class Knight extends Piece {
     public Knight(final Color color, final int position) {
         super(PieceType.KNIGHT, position, color);
     }
+    
+    /**
+     * @param move ťah koňa
+     * @return nový kôň
+     */
+    @Override
+    public Piece movePiece(final Move move) {
+        return new Knight(move.getMovedPiece().getColor(), move.getFinalPosition());
+    }
 
     /**
      * @param board šachová doska
@@ -51,15 +60,6 @@ public class Knight extends Piece {
         }
 
         return posibleMove;
-    }
-
-    /**
-     * @param move ťah koňa
-     * @return nový kôň
-     */
-    @Override
-    public Piece movePiece(final Move move) {
-        return new Knight(move.getMovedPiece().getColor(), move.getFinalPosition());
     }
 
     /**

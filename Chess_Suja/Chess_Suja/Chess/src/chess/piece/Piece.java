@@ -18,8 +18,8 @@ public abstract class Piece {
      * Konštruktor pre vytvorenie novej šachovej figúry.
      * 
      * @param pieceType typ figúry
-     * @param position pozícia figúry na šachovnici
-     * @param color farba figúry
+     * @param position  pozícia figúry na šachovnici
+     * @param color     farba figúry
      */
     public Piece(final PieceType pieceType, final int position, final Color color) {
         this.color = color;

@@ -24,6 +24,15 @@ public class Bishop extends Piece {
     }
 
     /**
+     * @param move ťah strelca
+     * @return nový strelec po vykonaní ťahu
+     */
+    @Override
+    public Piece movePiece(final Move move) {
+        return new Bishop(move.getMovedPiece().getColor(), move.getFinalPosition());
+    }
+
+    /**
      * @param board šachová doska
      * @return možné ťahy strelca
      */
@@ -59,16 +68,7 @@ public class Bishop extends Piece {
         }
         return posibleMoves;
     }
-    
-    /**
-     * @param move ťah strelca
-     * @return nový strelec po vykonaní ťahu
-     */
-    @Override
-    public Piece movePiece(final Move move) {
-        return new Bishop(move.getMovedPiece().getColor(), move.getFinalPosition());
-    }
-    
+
     /**
      * @return reťazcová reprezentácia figúry
      */

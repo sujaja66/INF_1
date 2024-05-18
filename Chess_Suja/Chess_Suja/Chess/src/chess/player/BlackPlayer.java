@@ -8,7 +8,8 @@ import chess.move.Move;
 import chess.piece.Piece;
 
 /**
- * Trieda reprezentuje cierneho hraca, ktory je potomkom abstraktnej triedy Player.
+ * Trieda reprezentuje cierneho hraca, ktory je potomkom abstraktnej triedy
+ * Player.
  */
 public class BlackPlayer extends Player {
 

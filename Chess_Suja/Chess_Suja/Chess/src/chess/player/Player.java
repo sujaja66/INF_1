@@ -16,40 +16,6 @@ import chess.piece.PieceType;
  */
 public abstract class Player {
 
-    protected final Board board;
-    protected final King king;
-    protected final Collection<Move> moves = new ArrayList<>();
-    private final boolean isInCheck;
-
-    /**
-     * Konštruktor pre hráča.
-     * 
-     * @param board        šachovnica
-     * @param moves        kolekcia možných ťahov hráča
-     * @param oponentMoves kolekcia možných ťahov súpera
-     */
-    Player(final Board board, final Collection<Move> moves, final Collection<Move> oponentMoves) {
-        this.board = board;
-        this.king = this.getKing();
-        this.moves.addAll(moves);
-        this.isInCheck = !Player.calculateAttacksOnTile(this.king.getPosition(), oponentMoves).isEmpty();
-    }
-
-    /**
-     * Metóda pre získanie kráľa hráča.
-     * 
-     * @return kráľ hráča
-     * @throws RuntimeException ak sa kráľ nenájde
-     */
-    private King getKing() {
-        for (final Piece piece : this.getActivePieces()) {
-            if (piece.getPieceType() == PieceType.KING) {
-                return (King)piece;
-            }
-        }
-        throw new RuntimeException("how did u do that???!!!!");
-    }
-
     /**
      * Metóda pre výpočet útokov na dané políčko.
      * 
@@ -65,6 +31,46 @@ public abstract class Player {
             }
         }
         return moves;
+    }
+    protected final Board board;
+    protected final King king;
+    protected final Collection<Move> moves = new ArrayList<>();
+    private final boolean isInCheck;
+
+    private final Collection<Move> oponentMoves;
+
+    /**
+     * Konštruktor pre hráča.
+     * 
+     * @param board        šachovnica
+     * @param moves        kolekcia možných ťahov hráča
+     * @param oponentMoves kolekcia možných ťahov súpera
+     */
+    Player(final Board board, final Collection<Move> moves, final Collection<Move> oponentMoves) {
+        this.board = board;
+        this.king = this.getKing();
+        this.moves.addAll(moves);
+        this.oponentMoves = oponentMoves;
+        this.isInCheck = !Player.calculateAttacksOnTile(this.king.getPosition(), oponentMoves).isEmpty();
+    }
+
+    /**
+     * Metóda pre získanie kráľa hráča.
+     * 
+     * @return kráľ hráča
+     * @throws RuntimeException ak sa kráľ nenájde
+     */
+    public King getKing() {
+        for (final Piece piece : this.getActivePieces()) {
+            if (piece.getPieceType() == PieceType.KING) {
+                return (King) piece;
+            }
+        }
+        throw new RuntimeException("how did u do that???!!!!");
+    }
+
+    public Collection<Move> calculateAttacksOnTile(final int position) {
+        return Player.calculateAttacksOnTile(position, this.oponentMoves);
     }
 
     /**
@@ -95,20 +101,6 @@ public abstract class Player {
     }
 
     /**
-     * Metóda pre zistenie, či hráč má ešte nejaké ťahy.
-     * 
-     * @return true, ak hráč má ešte ťahy, inak false
-     */
-    private boolean hasMoves() {
-        for (final Move move : this.moves) {
-            if (!move.execute().getCurrentPlayer().getOponent().isCheck()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
      * @return mozne tahy hráča
      */
     public Collection<Move> getMoves() {
@@ -133,5 +125,19 @@ public abstract class Player {
      * @return súper
      */
     public abstract Player getOponent();
+
+    /**
+     * Metóda pre zistenie, či hráč má ešte nejaké ťahy.
+     * 
+     * @return true, ak hráč má ešte ťahy, inak false
+     */
+    private boolean hasMoves() {
+        for (final Move move : this.moves) {
+            if (!move.execute().getCurrentPlayer().getOponent().isCheck()) {
+                return true;
+            }
+        }
+        return false;
+    }
 
 }

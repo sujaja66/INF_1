@@ -2,7 +2,9 @@ package chess.move;
 
 import chess.board.Board;
 import chess.board.Game;
+import chess.piece.King;
 import chess.piece.Piece;
+import chess.piece.Rook;
 
 /**
  * Trieda reprezentuje ťah v šachovej hre.
@@ -13,6 +15,8 @@ public class Move {
     private final Piece takenPiece;
     private final Piece newPiece;
     private final int finalPosition;
+    private boolean castle = false;
+    private Rook oldRook;
 
     /**
      * Konštruktor pre vytvorenie noveho tahu.
@@ -30,6 +34,17 @@ public class Move {
         this.finalPosition = finalPosition;
         this.takenPiece = takenPiece;
         this.newPiece = newPiece;
+    }
+
+    public Move(final Board board, final King movingPiece, final int finalPosition, final Rook rook,
+            final boolean castle, final Rook oldRook) {
+        this.board = board;
+        this.movingPiece = movingPiece;
+        this.finalPosition = finalPosition;
+        this.takenPiece = null;
+        this.newPiece = rook;
+        this.castle = castle;
+        this.oldRook = oldRook;
     }
 
     /**
@@ -63,7 +78,7 @@ public class Move {
     /**
      * @return nová šachovnica po vykonaní ťahu
      */
-    public Board execute() { // TODO: promote
+    public Board execute() {
         final Game game = new Game();
         game.setCurrentPlayer(this.board.getCurrentPlayer().getOponent().getColor());
         if (this.takenPiece != null) {
@@ -80,6 +95,14 @@ public class Move {
                 game.setPiece(piece);
             }
         }
+        if (this.newPiece != null) {
+            game.removePiece(this.movingPiece);
+            game.setPiece(this.newPiece);
+        }
+        if (this.castle) {
+            game.removePiece(oldRook);
+        }
+        this.castle = false;
 
         return game.setGame();
 

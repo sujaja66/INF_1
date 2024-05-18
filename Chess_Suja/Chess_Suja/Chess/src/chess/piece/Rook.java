@@ -13,14 +13,27 @@ import chess.move.Move;
  * Trieda reprezentuje figúkru veži v šachovej hre.
  */
 public class Rook extends Piece {
+
+    private final boolean hasMoved;
+
     /**
      * Konštruktor pre vytvorenie veže s danou farbou a pozíciou.
      *
      * @param color    farba veže
      * @param position pozícia veže
      */
-    public Rook(final Color color, final int position) {
+    public Rook(final Color color, final int position, final boolean hasMoved) {
         super(PieceType.ROOK, position, color);
+        this.hasMoved = hasMoved;
+    }
+
+    /**
+     * @param move ťah veže
+     * @return nová veža po vykonaní ťahu
+     */
+    @Override
+    public Piece movePiece(final Move move) {
+        return new Rook(move.getMovedPiece().getColor(), move.getFinalPosition(), true);
     }
 
     /**
@@ -61,15 +74,6 @@ public class Rook extends Piece {
     }
 
     /**
-     * @param move ťah veže
-     * @return nová veža po vykonaní ťahu
-     */
-    @Override
-    public Piece movePiece(final Move move) {
-        return new Rook(move.getMovedPiece().getColor(), move.getFinalPosition());
-    }
-    
-    /**
      * @return reťazcová reprezentácia veže
      */
     @Override
@@ -83,5 +87,9 @@ public class Rook extends Piece {
     @Override
     public String toStringMini() {
         return this.color.toStringMini() + this.pieceType.toStringMini();
+    }
+
+    public boolean getHasMoved() {
+        return hasMoved;
     }
 }

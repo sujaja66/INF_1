@@ -1,149 +1,121 @@
 package gui;
 
-import java.awt.Color;
-import java.awt.Font;
-
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
 import chess.board.Board;
 import chess.player.Player;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 /**
- * Táto trieda predstavuje menu hry.
+ * This class represents the game menu in JavaFX.
  */
-public class Menu extends JPanel {
-    private JLabel menuHeader;
-    private JButton newGame;
-    private final Window window;
-    private JLabel endGame;
-    private JLabel endGameStatus;
-    private JButton playAgainButton;
-    private JLabel score;
+public class Menu extends VBox {
+    private Label menuHeader;
+    private Button newGameButton;
+    private Label endGameLabel;
+    private Label endGameStatus;
+    private Button playAgainButton;
+    private Label scoreLabel;
     private int score1;
     private int score2;
 
-    // TODO: timer
-    private JLabel timer1;
-    private JLabel timer2;
-    private JLabel player1;
-    private JLabel player2;
+    private final ChessGame game; // Reference to the ChessGame for callbacks
+    private Button settingsButton;
 
     /**
-     * @param window okno, v ktorom je menu zobrazené.
+     * Constructor for the menu.
+     * 
+     * @param game The game instance this menu belongs to.
      */
-    Menu(final Window window) {
-        this.setLayout(null);
-        this.text();
-        this.button();
-        this.setVisible(true);
-        this.window = window;
-        this.score1 = 0;
-        this.score2 = 0;
+    public Menu(final ChessGame game) {
+        this.game = game;
+        this.setPrefWidth(200);
+        this.setPrefHeight(600);
+        this.setTranslateY(50);
+        this.setAlignment(Pos.TOP_CENTER);
+        this.setSpacing(20);
+        this.initComponents();
+
     }
 
-    /**
-     * Metóda pre ukončenie hry, vypise vyhercu a zapise skore.
-     * 
-     * @param board hracia doska
-     */
     public void endGame(final Board board) {
-        this.removeAll();
-        this.endGame = new JLabel();
-        this.endGame.setText("Koniec hry");
-        this.endGame.setFont(new Font("Calibri", Font.BOLD, 30));
-        this.endGame.setHorizontalAlignment(JLabel.CENTER);
-        this.endGame.setVerticalAlignment(JLabel.TOP);
-        this.endGame.setBackground(Color.BLACK);
-        this.endGame.setBounds(0, 200, 200, 100);
-
-        this.endGameStatus = new JLabel();
-        if (board.getCurrentPlayer().isChesckMate()) {
-            final Player winer = board.getCurrentPlayer().getOponent();
-            this.endGameStatus.setText(winer.getColor().toStringEndGame() + " Hrac vyhral");
-            if (winer.getColor() == chess.board.Color.WHITE) {
+        this.getChildren().clear();
+        if (board.getCurrentPlayer().isCheck()) {
+            final Player winner = board.getCurrentPlayer().getOponent();
+            this.endGameStatus = new Label(winner.getColor().toString() + " player won");
+            this.game.setLoser(board.getCurrentPlayer().getKing().getPosition());
+            if (winner.getColor() == chess.board.Color.WHITE) {
                 this.score1++;
             } else {
                 this.score2++;
             }
-            this.endGameStatus.setBounds(0, 250, 200, 100);
         } else {
-            this.endGameStatus.setText("Remiza");
-            this.endGameStatus.setBounds(50, 250, 200, 100);
+            this.endGameStatus.setText("Draw");
+            this.game.setLoser(board.getCurrentPlayer().getKing().getPosition());
+            this.game.setLoser(board.getCurrentPlayer().getOponent().getKing().getPosition());
         }
-        this.endGameStatus.setFont(new Font("Calibri", Font.BOLD, 20));
-        this.endGameStatus.setHorizontalAlignment(JLabel.CENTER);
-        this.endGameStatus.setVerticalAlignment(JLabel.TOP);
-        this.endGameStatus.setBackground(Color.BLACK);
+        this.scoreLabel.setText("Score: " + this.score1 + " : " + this.score2);
+        this.endGameLabel.setText("Game Over");
 
-        this.score = new JLabel();
-        this.score.setText(this.score1 + " : " + this.score2);
-        this.score.setFont(new Font("Calibri", Font.BOLD, 20));
-        this.score.setHorizontalAlignment(JLabel.CENTER);
-        this.score.setVerticalAlignment(JLabel.TOP);
-        this.score.setBackground(Color.BLACK);
-        this.score.setBounds(75, 40, 50, 70);
-
-        this.playAgainButton = new JButton();
-        this.playAgainButton.setText("Play Again");
-        this.playAgainButton.addActionListener(event -> this.newGame());
-        this.playAgainButton.setBounds(50, 275, 100, 50);
-
-        this.add(this.playAgainButton);
-        this.add(this.score);
-        this.add(this.menuHeader);
-        this.add(this.endGameStatus);
-        this.add(this.endGame);
-        this.revalidate();
-        this.repaint();
+        this.getChildren().addAll(this.endGameLabel, this.endGameStatus,
+                this.scoreLabel, this.playAgainButton, this.newGameButton);
+        this.playAgainButton.setVisible(true);
     }
 
-    /**
-     * Metóda pre vytvorenie nadpisu v menu.
-     */
-    private void text() {
-        this.menuHeader = new JLabel();
-        this.menuHeader.setText("Chess");
-        this.menuHeader.setFont(new Font("Calibri", Font.BOLD, 30));
-        this.menuHeader.setHorizontalAlignment(JLabel.CENTER);
-        this.menuHeader.setVerticalAlignment(JLabel.TOP);
-        this.menuHeader.setBackground(Color.BLACK);
-        this.menuHeader.setBounds(0, 0, 200, 100);
-        this.add(this.menuHeader);
+    public void reset() {
+        this.playAgainButton.setVisible(false);
+        this.getChildren().setAll(this.menuHeader, this.newGameButton, this.scoreLabel);
     }
 
-    /**
-     * Metóda pre vytvorenie tlačidla "New Game" v menu po odohrani.
-     */
-    private void button() {
-        this.newGame = new JButton();
-        this.newGame.setText("New Game");
-        this.newGame.addActionListener(event -> this.startGame());
-        this.newGame.setBounds(50, 275, 100, 50);
-        this.add(this.newGame);
+    public void resetScore() {
+        this.score1 = 0;
+        this.score2 = 0;
+        this.scoreLabel.setText("Score: " + this.score1 + " : " + this.score2);
     }
 
-    /**
-     * Metóda pre spustenie novej hry.
-     */
-    private void startGame() {
-        this.removeAll();
-        this.add(this.menuHeader);
-        this.revalidate();
-        this.repaint();
-        this.window.startGame();
+    public void timerEnd(final boolean isWhite) {
+        this.getChildren().clear();
+        this.endGameLabel.setText("Game Over");
+        if (!isWhite) {
+            this.endGameStatus = new Label("Black player won on time");
+            this.score2++;
+        } else {
+            this.score1++;
+            this.endGameStatus = new Label("White player won on time");
+        }
+        this.scoreLabel.setText("Score: " + this.score1 + " : " + this.score2);
+        this.getChildren().addAll(this.endGameLabel, this.endGameStatus, 
+                this.scoreLabel, this.playAgainButton, this.newGameButton);
+        this.playAgainButton.setVisible(true);
     }
 
-    /**
-     * Metóda pre začatie novej hry po uz odohratej partii.
-     */
-    private void newGame() {
-        this.removeAll();
-        this.add(this.menuHeader);
-        this.revalidate();
-        this.repaint();
-        this.window.newGame();
-    }
+    private void initComponents() {
+        this.score1 = 0;
+        this.score2 = 0;
+        this.endGameStatus = new Label();
+        this.scoreLabel = new Label();
+        this.endGameLabel = new Label();
+        this.menuHeader = new Label("Chess");
+        this.menuHeader.setFont(Font.font("Calibri", FontWeight.BOLD, 30));
+        this.endGameLabel.setFont(Font.font("Calibri", FontWeight.BOLD, 30));
 
+        this.newGameButton = new Button("New Game");
+        this.newGameButton.setOnAction(e -> game.startNewGame());
+
+        this.playAgainButton = new Button("Play Again");
+        this.playAgainButton.setOnAction(e -> game.restartGame());
+
+        this.settingsButton = new Button("Settings");
+        this.settingsButton.setOnAction(e -> game.settings());
+
+        this.scoreLabel.setText("Score: " + score1 + " : " + score2);
+        this.scoreLabel.setFont(Font.font("Calibri", FontWeight.BOLD, 20));
+
+        this.getChildren().addAll(this.menuHeader, this.newGameButton, 
+                this.settingsButton, this.scoreLabel, this.playAgainButton);
+        this.playAgainButton.setVisible(false);
+    }
 }

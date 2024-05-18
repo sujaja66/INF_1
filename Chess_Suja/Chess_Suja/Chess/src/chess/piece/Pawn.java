@@ -24,6 +24,15 @@ public class Pawn extends Piece {
     }
 
     /**
+     * @param move ťah pesiaka
+     * @return nový Pešiak po vykonaní ťahu
+     */
+    @Override
+    public Piece movePiece(final Move move) {
+        return new Pawn(move.getMovedPiece().getColor(), move.getFinalPosition());
+    }
+
+    /**
      * @param board šachová doska
      * @return možné ťahy pesiaka
      */
@@ -55,41 +64,54 @@ public class Pawn extends Piece {
         dy = 1;
         nextY = y + dy * direction;
         if (nextY >= 0 && nextY < 8) {
+            nextY = y + dy * direction;
             finalPosition = nextY * 8 + x;
             finalSquare = board.getSquare(finalPosition);
             if (finalPosition >= 0 && finalPosition < 64) {
                 if (finalSquare.isFree()) {
-                    posibleMove.add(new Move(board, this, finalPosition, null, null));
-                }
-                if (x + 1 < 8) {
-                    finalAttackSquare1 = board.getSquare(finalPosition + 1);
-                    if (!finalAttackSquare1.isFree()) {
-                        if (this.color != finalAttackSquare1.getPiece().getColor()) {
-                            posibleMove.add(new Move(board, this, finalAttackSquare1.getPosition(), finalAttackSquare1.getPiece(), null));
-                        }
+                    if ((nextY == 0 || nextY == 7)) {
+                        posibleMove
+                                .add(new Move(board, this, finalPosition, null,
+                                        new Queen(this.getColor(), finalPosition)));
+                    } else {
+                        posibleMove.add(new Move(board, this, finalPosition, null, null));
                     }
-                } 
-                if (x - 1 >= 0) {
-                    finalAttackSquare2 = board.getSquare(finalPosition - 1);
-                    if (!finalAttackSquare2.isFree()) {
-                        if (this.color != finalAttackSquare2.getPiece().getColor()) {
-                            posibleMove.add(new Move(board, this, finalAttackSquare2.getPosition(), finalAttackSquare2.getPiece(), null));
-
+                }
+            }
+            if (x + 1 < 8) {
+                finalAttackSquare1 = board.getSquare(finalPosition + 1);
+                if (!finalAttackSquare1.isFree()) {
+                    if (this.color != finalAttackSquare1.getPiece().getColor()) {
+                        if ((nextY == 0 || nextY == 7)) {
+                            posibleMove.add(new Move(board, this, finalAttackSquare1.getPosition(),
+                                    finalAttackSquare1.getPiece(),
+                                    new Queen(this.getColor(), finalAttackSquare1.getPosition())));
+                        } else {
+                            posibleMove.add(new Move(board, this, finalAttackSquare1.getPosition(),
+                                    finalAttackSquare1.getPiece(), null));
                         }
                     }
                 }
             }
+
+            if (x - 1 >= 0) {
+                finalAttackSquare2 = board.getSquare(finalPosition - 1);
+                if (!finalAttackSquare2.isFree()) {
+                    if (this.color != finalAttackSquare2.getPiece().getColor()) {
+                        if ((nextY == 0 || nextY == 7)) {
+                            posibleMove.add(new Move(board, this, finalAttackSquare2.getPosition(),
+                                    finalAttackSquare2.getPiece(),
+                                    new Queen(this.getColor(), finalAttackSquare2.getPosition())));
+                        } else {
+                            posibleMove.add(new Move(board, this, finalAttackSquare2.getPosition(),
+                                    finalAttackSquare2.getPiece(), null));
+                        }
+                    }
+                }
+            }
+
         }
         return posibleMove;
-    }
-
-    /**
-     * @param move ťah pesiaka
-     * @return nový Pešiak po vykonaní ťahu
-     */
-    @Override
-    public Piece movePiece(final Move move) {
-        return new Pawn(move.getMovedPiece().getColor(), move.getFinalPosition());
     }
 
     /**

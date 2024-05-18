@@ -29,6 +29,7 @@ public class Board {
     private final BlackPlayer blackPlayer;
     private final Collection<Move> whiteMoves;
     private final Collection<Move> blackMoves;
+
     private final Player currentPlayer;
 
     /**
@@ -49,6 +50,40 @@ public class Board {
         this.currentPlayer = game.getCurrentPlayer().choosePlayer(this.whitePlayer, this.blackPlayer);
     }
 
+    /**
+     * Staticka metoda
+     *
+     * @return vytvori novu sachovu dosku a priradi hracov a figúrky v pociatocnej
+     *         pozicii
+     */
+    public static Board startingPosition() {
+        final Game newGame = new Game();
+        newGame.setPiece(new Rook(Color.BLACK, 0, false));
+        newGame.setPiece(new Knight(Color.BLACK, 1));
+        newGame.setPiece(new Bishop(Color.BLACK, 2));
+        newGame.setPiece(new Queen(Color.BLACK, 3));
+        newGame.setPiece(new King(Color.BLACK, 4, false));
+        newGame.setPiece(new Bishop(Color.BLACK, 5));
+        newGame.setPiece(new Knight(Color.BLACK, 6));
+        newGame.setPiece(new Rook(Color.BLACK, 7, false));
+        for (int i = 0; i < 8; i++) {
+            newGame.setPiece(new Pawn(Color.BLACK, (8 + i)));
+        }
+
+        newGame.setPiece(new Rook(Color.WHITE, 56, false));
+        newGame.setPiece(new Knight(Color.WHITE, 57));
+        newGame.setPiece(new Bishop(Color.WHITE, 58));
+        newGame.setPiece(new Queen(Color.WHITE, 59));
+        newGame.setPiece(new King(Color.WHITE, 60, false));
+        newGame.setPiece(new Bishop(Color.WHITE, 61));
+        newGame.setPiece(new Knight(Color.WHITE, 62));
+        newGame.setPiece(new Rook(Color.WHITE, 63, false));
+        for (int i = 0; i < 8; i++) {
+            newGame.setPiece(new Pawn(Color.WHITE, (48 + i)));
+        }
+        newGame.setCurrentPlayer(Color.WHITE);
+        return newGame.setGame();
+    }
 
     /**
      * @param move tah ktory chceme vykonat
@@ -63,41 +98,6 @@ public class Board {
             return new MakeMove(newBoard, null, false);
         }
         return new MakeMove(newBoard, move, true);
-    }
-
-    /**
-     * Staticka metoda
-     *
-     * @return vytvori novu sachovu dosku a priradi hracov a figúrky v pociatocnej
-     *         pozicii
-     */
-    public static Board startingPosition() {
-        final Game newGame = new Game();
-        newGame.setPiece(new Rook(Color.BLACK, 0));
-        newGame.setPiece(new Knight(Color.BLACK, 1));
-        newGame.setPiece(new Bishop(Color.BLACK, 2));
-        newGame.setPiece(new Queen(Color.BLACK, 3));
-        newGame.setPiece(new King(Color.BLACK, 4));
-        newGame.setPiece(new Bishop(Color.BLACK, 5));
-        newGame.setPiece(new Knight(Color.BLACK, 6));
-        newGame.setPiece(new Rook(Color.BLACK, 7));
-        for (int i = 0; i < 8; i++) {
-            newGame.setPiece(new Pawn(Color.BLACK, (8 + i)));
-        }
-
-        newGame.setPiece(new Rook(Color.WHITE, 56));
-        newGame.setPiece(new Knight(Color.WHITE, 57));
-        newGame.setPiece(new Bishop(Color.WHITE, 58));
-        newGame.setPiece(new Queen(Color.WHITE, 59));
-        newGame.setPiece(new King(Color.WHITE, 60));
-        newGame.setPiece(new Bishop(Color.WHITE, 61));
-        newGame.setPiece(new Knight(Color.WHITE, 62));
-        newGame.setPiece(new Rook(Color.WHITE, 63));
-        for (int i = 0; i < 8; i++) {
-            newGame.setPiece(new Pawn(Color.WHITE, (48 + i)));
-        }
-        newGame.setCurrentPlayer(Color.WHITE);
-        return newGame.setGame();
     }
 
     /**
@@ -185,22 +185,11 @@ public class Board {
         return this.blackPieces;
     }
 
-    /**
-     * @return String reprezentujuci aktualny stav sachovnice
-     */
-    @Override
-    public String toString() {
-        for (int i = 0; i < 64; i++) {
-            if (!this.board.get(i).isFree()) {
-                System.out.print(this.board.get(i).getPiece().toStringMini());
-            } else {
-                System.out.print("[]");
-            }
-            if ((i + 1) % 8 == 0) {
-                System.out.print("\n");
-            }
+    public Collection<Piece> getColorPieces(final Color color) {
+        if (color == Color.WHITE) {
+            return this.whitePieces;
         }
-        return "";
+        return this.blackPieces;
     }
 
     /**
@@ -227,7 +216,6 @@ public class Board {
      */
     private Collection<Piece> getAllActivePieces(final List<Square> board, final Color color) {
         final List<Piece> activePieces = new ArrayList<>();
-
         for (final Square square : board) {
             if (!square.isFree()) {
                 final Piece piece = square.getPiece();
