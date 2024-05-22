@@ -23,6 +23,9 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
+/**
+ * hlavna GUI trieda
+ */
 public class ChessGame extends Application {
     private Board chessBoard;
     private Piece movedPiece;
@@ -47,11 +50,16 @@ public class ChessGame extends Application {
     private VBox whiteTimerBox;
     private VBox blackTimerBox;
 
+    /**
+     * icializacia okna, jeho nastavenie a nastavenie celej hry
+     * 
+     * @param primaryStage - okno hry
+     */
     @Override
     public void start(final Stage primaryStage) {
         primaryStage.setTitle("Chess");
 
-        final Image icon = new Image(getClass().getResourceAsStream("/Assets/icon.png"));
+        final Image icon = new Image("file:Assets/icon.png");
         primaryStage.getIcons().add(icon);
 
         this.lightSquare = "#ffffff";
@@ -67,8 +75,8 @@ public class ChessGame extends Application {
         this.seting = new Settings(this);
         this.root = new BorderPane();
 
-        this.root.setCenter(chessBoardPane);
-        this.root.setRight(menu);
+        this.root.setCenter(this.chessBoardPane);
+        this.root.setRight(this.menu);
 
         this.whitePlayerLabel = new Label("White PLayer");
         this.whitePlayerLabel.setFont(Font.font("Arial", FontWeight.BOLD, 25));
@@ -82,33 +90,37 @@ public class ChessGame extends Application {
         this.blackTimerLabel = new Label();
         this.blackTimerLabel.setFont(Font.font("Arial", 15));
 
-        this.whiteTimer = new Timer(whiteTimerLabel, () -> endOnTime(false));
-        this.blackTimer = new Timer(blackTimerLabel, () -> endOnTime(true));
+        this.whiteTimer = new Timer(this.whiteTimerLabel, () -> this.endOnTime(false));
+        this.blackTimer = new Timer(this.blackTimerLabel, () -> this.endOnTime(true));
 
-        this.whiteTimerBox = new VBox(10, whitePlayerLabel, whiteTimer.getTimerLabel());
-        this.blackTimerBox = new VBox(10, blackPlayerLabel, blackTimer.getTimerLabel());
+        this.whiteTimerBox = new VBox(10, this.whitePlayerLabel, this.whiteTimer.getTimerLabel());
+        this.blackTimerBox = new VBox(10, this.blackPlayerLabel, this.blackTimer.getTimerLabel());
 
         this.whiteTimerBox.setAlignment(Pos.CENTER);
         this.blackTimerBox.setAlignment(Pos.CENTER);
 
-        this.timerBox = new VBox(20, blackTimerBox, whiteTimerBox);
+        this.timerBox = new VBox(20, this.blackTimerBox, this.whiteTimerBox);
         this.timerBox.setPrefWidth(200);
         this.timerBox.setPrefHeight(600);
         this.timerBox.setAlignment(Pos.CENTER);
 
         this.drawBoard();
 
-        final Scene scene = new Scene(root, 800, 600);
+        final Scene scene = new Scene(this.root, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.setResizable(false);
         primaryStage.show();
 
     }
 
+    /**
+     * nastavenie action lestenera pre kazde policko na hracej ploche
+     * 
+     */
     private void setActionListener() {
         int id = 0;
         for (final Node square : this.chessBoardPane.getChildren()) {
-            this.setPiece((StackPane) square, id);
+            this.setPiece((StackPane)square, id);
             square.setOnMouseClicked(e -> {
                 if (e.getButton() == MouseButton.PRIMARY) {
                     this.processClick(this.chessBoardPane.getChildren().indexOf(square));
@@ -118,17 +130,23 @@ public class ChessGame extends Application {
         }
     }
 
+    /**
+     * spracovanie pohybu figurky
+     * 
+     * @param squareId - id policka na sachovnici
+     */
     private void processClick(final int squareId) {
         if (this.sourceSquare == null) {
             this.sourceSquare = this.chessBoard.getSquare(squareId);
             this.movedPiece = this.sourceSquare.getPiece();
-            if (this.movedPiece == null || this.movedPiece.getColor() != this.chessBoard.getCurrentPlayer().getColor()) {
+            if (this.movedPiece == null
+                    || this.movedPiece.getColor() != this.chessBoard.getCurrentPlayer().getColor()) {
                 this.sourceSquare = null;
                 this.movedPiece = null;
             } else {
-                StackPane square = (StackPane) this.chessBoardPane.getChildren().get(squareId);
+                StackPane square = (StackPane)this.chessBoardPane.getChildren().get(squareId);
                 for (final Move move : this.movedPiece.getMoves(this.chessBoard)) {
-                    square = (StackPane) this.chessBoardPane.getChildren().get(move.getFinalPosition());
+                    square = (StackPane)this.chessBoardPane.getChildren().get(move.getFinalPosition());
                     if (!move.execute().getCurrentPlayer().getOponent().isCheck()) {
                         this.setColorMovingPiece(square, move.getFinalPosition());
                     }
@@ -137,7 +155,7 @@ public class ChessGame extends Application {
         } else {
             this.destinationSquare = this.chessBoard.getSquare(squareId);
             final Move newMove = MakeMove.createMove(
-                    this.chessBoard, 
+                    this.chessBoard,
                     this.sourceSquare.getPosition(),
                     this.destinationSquare.getPosition());
             final MakeMove makeMove = this.chessBoard.makeMove(newMove);
@@ -152,6 +170,10 @@ public class ChessGame extends Application {
         }
     }
 
+    /**
+     * zmena casovacov pre hracov
+     * 
+     */
     private void switchTimers() {
         if (this.chessBoard.getCurrentPlayer().getColor() == chess.board.Color.WHITE) {
             this.blackTimer.stopTimer();
@@ -162,9 +184,13 @@ public class ChessGame extends Application {
         }
     }
 
+    /**
+     * pre kazde policko nastavi farby a figurkku volanim ostatnych metod
+     * 
+     */
     private void redrawBoard() {
         for (int i = 0; i < 64; i++) {
-            final StackPane square = (StackPane) this.chessBoardPane.getChildren().get(i);
+            final StackPane square = (StackPane)this.chessBoardPane.getChildren().get(i);
             this.setColor(square, i);
             this.setPiece(square, i);
         }
@@ -181,6 +207,10 @@ public class ChessGame extends Application {
         }
     }
 
+    /**
+     * vykreslenie dosky
+     * 
+     */
     private void drawBoard() {
         this.chessBoardPane.getChildren().clear();
         for (int i = 0; i < 64; i++) {
@@ -192,6 +222,12 @@ public class ChessGame extends Application {
         this.setActionListener();
     }
 
+    /**
+     * nastaveni hlavnej farby policka
+     * 
+     * @param square - policko ktoremu zmenime farbu
+     * @param id     - id policka na zaklade ktoreho zmenime farbu
+     */
     private void setColor(final StackPane square, final int id) {
         final int row = id / 8;
         if (id % 2 == row % 2) {
@@ -201,6 +237,12 @@ public class ChessGame extends Application {
         }
     }
 
+    /**
+     * nastavenie farny pre policka moznych tahov
+     * 
+     * @param square - policko ktoremu zmenime farbu
+     * @param id     - id policka na zaklade ktoreho zmenime farbu
+     */
     private void setColorMovingPiece(final StackPane square, final int id) {
         final int row = id / 8;
         if (id % 2 == row % 2) {
@@ -210,11 +252,23 @@ public class ChessGame extends Application {
         }
     }
 
+    /**
+     * na konci hry zvirazni policko krala prehrateho hraca, v pripade remizi
+     * obydvoch kralov
+     * 
+     * @param id - id policka kde sa nachadza kral
+     */
     public void setLoser(final int id) {
-        final StackPane square = (StackPane) this.chessBoardPane.getChildren().get(id);
+        final StackPane square = (StackPane)this.chessBoardPane.getChildren().get(id);
         square.setStyle("-fx-background-color: " + this.loseColor + ";");
     }
 
+    /**
+     * nastavi figurku na zadane policko
+     * 
+     * @param square - policko na ktore sa ma figurka nastavit
+     * @param id     - id policka na zaklade ktoreho sa nastavi figurka
+     */
     private void setPiece(final StackPane square, final int id) {
         square.getChildren().clear();
         if (!this.chessBoard.getSquare(id).isFree()) {
@@ -229,20 +283,33 @@ public class ChessGame extends Application {
         }
     }
 
+    /**
+     * zacny novy hru a resetuje score
+     * 
+     */
     public void startNewGame() {
         this.menu.resetScore();
         this.restartGame();
     }
 
+    /**
+     * znovu spusti hru a nastavi vsetky potrebne atributy
+     * 
+     */
     public void restartGame() {
         this.chessBoard = Board.startingPosition();
-        this.root.setRight(timerBox);
+        this.root.setRight(this.timerBox);
         this.setActionListener();
         this.whiteTimer.resetTimer();
         this.blackTimer.resetTimer();
         this.whiteTimer.startTimer();
     }
 
+    /**
+     * ukonci hru zastavenim casovacov, a zobrazi menu so score
+     * 
+     * @param board - doska na zaklade ktorej sa zobrazi score z vitaz
+     */
     public void endGame(final Board board) {
         this.menu.endGame(board);
         this.root.setRight(this.menu);
@@ -250,46 +317,88 @@ public class ChessGame extends Application {
         this.blackTimer.stopTimer();
     }
 
+    /**
+     * pri vyprsani casu ukoci hru
+     * 
+     * @param isWhite - farba hraca ktoremu vyprsal cas
+     */
     public void endOnTime(final boolean isWhite) {
         this.menu.timerEnd(isWhite);
         this.root.setRight(this.menu);
     }
 
+    /**
+     * priradi menu na pravu stranu okna
+     */
     public void menu() {
         this.root.setRight(this.menu);
     }
 
+    /**
+     * priradi nastavenia na pravu stranu okna
+     */
     public void settings() {
         this.root.setRight(this.seting);
     }
 
-    public void setLightSquareColor(final Color value) {
-        this.lightSquare = toHexString(value);
+    /**
+     * po zmene v nastaveniach zmeni farbu policok
+     * 
+     * @param color - farba na ktoru sa ma zmenit
+     */
+    public void setLightSquareColor(final Color color) {
+        this.lightSquare = this.toHexString(color);
         this.redrawBoard();
     }
 
-    public void setDarkSquareColor(final Color value) {
-        this.darkSquare = toHexString(value);
+    /**
+     * po zmene v nastaveniach zmeni farbu policok
+     * 
+     * @param color - farba na ktoru sa ma zmenit
+     */
+    public void setDarkSquareColor(final Color color) {
+        this.darkSquare = this.toHexString(color);
         this.redrawBoard();
     }
 
-    public void setLightPickedSquareColor(final Color value) {
-        this.lightPickedSquare = toHexString(value);
+    /**
+     * po zmene v nastaveniach zmeni farbu policok
+     * 
+     * @param color - farba na ktoru sa ma zmenit
+     */
+    public void setLightPickedSquareColor(final Color color) {
+        this.lightPickedSquare = this.toHexString(color);
         this.redrawBoard();
     }
 
-    public void setDarkPickedSquareColor(final Color value) {
-        this.darkPickedSquare = toHexString(value);
+    /**
+     * po zmene v nastaveniach zmeni farbu policok
+     * 
+     * @param color - farba na ktoru sa ma zmenit
+     */
+    public void setDarkPickedSquareColor(final Color color) {
+        this.darkPickedSquare = this.toHexString(color);
         this.redrawBoard();
     }
 
+    /**
+     * metoda pre prklad farby na string
+     * 
+     * @param color - farba na prevedenie na string
+     * @return - farba v stringu
+     */
     private String toHexString(final Color color) {
         return String.format("#%02X%02X%02X",
-                (int) (color.getRed() * 255),
-                (int) (color.getGreen() * 255),
-                (int) (color.getBlue() * 255));
+                (int)(color.getRed() * 255),
+                (int)(color.getGreen() * 255),
+                (int)(color.getBlue() * 255));
     }
 
+    /**
+     * po zmene casu v nastaveniach nastavi cas pre hru
+     * 
+     * @param time - cas na nastavenie
+     */
     public void changeTimer(final int time) {
         this.whiteTimer.setMinutes(time);
         this.blackTimer.setMinutes(time);

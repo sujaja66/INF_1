@@ -11,6 +11,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
+/**
+ * GUI trieda pre zobrazenie nastaveni
+ */
 public class Settings extends VBox {
 
     private Label setingLabel;
@@ -33,6 +36,11 @@ public class Settings extends VBox {
     private Spinner<Integer> timerSpinner;
     private VBox timerVBox;
 
+    /**
+     * konstruktor v ktorom nastavime vlastnosti celych nastaveni
+     * 
+     * @param game - aktualna hra
+     */
     public Settings(final ChessGame game) {
         this.game = game;
         this.setPrefWidth(200);
@@ -43,6 +51,9 @@ public class Settings extends VBox {
         this.initComponents();
     }
 
+    /**
+     * inicializuje vsetky komponenty
+     */
     private void initComponents() {
         this.setingLabel = new Label("Settings");
         this.setingLabel.setFont(Font.font("Calibri", FontWeight.BOLD, 30));
@@ -74,7 +85,7 @@ public class Settings extends VBox {
 
         this.timerButton = new Button("Set Timer");
         this.timerButton.setOnAction(e -> {
-            this.game.changeTimer((int) this.timerSpinner.getValue());
+            this.game.changeTimer((int)this.timerSpinner.getValue());
         });
 
         this.lightSquareVBox = new VBox();
@@ -111,7 +122,7 @@ public class Settings extends VBox {
         this.darkPickedSquareColorPicker
                 .setOnAction(e -> this.game.setDarkPickedSquareColor(this.darkPickedSquareColorPicker.getValue()));
 
-        this.getChildren().addAll(this.setingLabel, this.lightSquareVBox, darkSquareVBox, this.lightPickedSquareVBox,
+        this.getChildren().addAll(this.setingLabel, this.lightSquareVBox, this.darkSquareVBox, this.lightPickedSquareVBox,
                 this.darkPickedSquareVBox, this.timerVBox, this.menuButton);
     }
 }

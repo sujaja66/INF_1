@@ -6,11 +6,11 @@ import chess.board.Board;
  * Trieda MakeMove reprezentuje vykonanie ťahu v šachovej hre.
  */
 public class MakeMove {
-    
+
     private final Board newBoard;
     private final Move move;
     private final boolean legalMove;
-    
+
     /**
      * Konštruktor pre vytvorenie objektu MakeMove.
      * 
@@ -23,7 +23,7 @@ public class MakeMove {
         this.move = move;
         this.legalMove = legalMove;
     }
-    
+
     /**
      * Metóda pre vytvorenie ťahu na základe aktuálnej šachovnice, počiatočnej a
      * konečnej pozície.
@@ -41,7 +41,6 @@ public class MakeMove {
         }
         return null;
     }
-    
 
     /**
      * @return pravdivostná hodnota, či je ťah legálny

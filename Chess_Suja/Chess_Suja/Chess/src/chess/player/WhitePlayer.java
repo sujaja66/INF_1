@@ -29,7 +29,7 @@ public class WhitePlayer extends Player {
      */
     @Override
     public Collection<Piece> getActivePieces() {
-        return this.board.getWhitePieces();
+        return this.getBoard().getWhitePieces();
     }
 
     /**
@@ -45,6 +45,6 @@ public class WhitePlayer extends Player {
      */
     @Override
     public Player getOponent() {
-        return this.board.getOpponentPlayer(this.getColor());
+        return this.getBoard().getOpponentPlayer(this.getColor());
     }
 }

@@ -24,7 +24,7 @@ public abstract class Player {
      * @return kolekcia útokov na políčko
      */
     protected static Collection<Move> calculateAttacksOnTile(final int position, final Collection<Move> oponentMoves) {
-        final List<Move> moves = new ArrayList<Move>();
+        final List<Move> moves = new ArrayList<>();
         for (final Move move : oponentMoves) {
             if (position == move.getFinalPosition()) {
                 moves.add(move);
@@ -32,12 +32,11 @@ public abstract class Player {
         }
         return moves;
     }
-    protected final Board board;
-    protected final King king;
-    protected final Collection<Move> moves = new ArrayList<>();
-    private final boolean isInCheck;
 
-    private final Collection<Move> oponentMoves;
+    private final Board board;
+    private final King king;
+    private final Collection<Move> moves = new ArrayList<>();
+    private final boolean isInCheck;
 
     /**
      * Konštruktor pre hráča.
@@ -50,7 +49,6 @@ public abstract class Player {
         this.board = board;
         this.king = this.getKing();
         this.moves.addAll(moves);
-        this.oponentMoves = oponentMoves;
         this.isInCheck = !Player.calculateAttacksOnTile(this.king.getPosition(), oponentMoves).isEmpty();
     }
 
@@ -63,14 +61,10 @@ public abstract class Player {
     public King getKing() {
         for (final Piece piece : this.getActivePieces()) {
             if (piece.getPieceType() == PieceType.KING) {
-                return (King) piece;
+                return (King)piece;
             }
         }
         throw new RuntimeException("how did u do that???!!!!");
-    }
-
-    public Collection<Move> calculateAttacksOnTile(final int position) {
-        return Player.calculateAttacksOnTile(position, this.oponentMoves);
     }
 
     /**
@@ -140,4 +134,7 @@ public abstract class Player {
         return false;
     }
 
+    protected Board getBoard() {
+        return this.board;
+    }
 }

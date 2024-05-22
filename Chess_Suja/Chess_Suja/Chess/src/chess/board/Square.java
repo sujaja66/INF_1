@@ -34,7 +34,7 @@ public class Square {
      */
     public boolean isFree() {
         return this.piece == null;
-    };
+    }
 
     /**
      * @return pozícia políčka

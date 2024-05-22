@@ -45,9 +45,8 @@ public class Game {
      * @param piece figúra, ktorá sa má odstrániť
      * @return aktualizovaná inštancia hry
      */
-    public Game removePiece(final Piece piece) {
+    public void removePiece(final Piece piece) {
         this.pieceLayout.remove(piece.getPosition());
-        return this;
     }
 
     /**

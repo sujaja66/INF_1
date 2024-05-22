@@ -41,8 +41,8 @@ public class Board {
      */
     public Board(final Game game) {
         this.board = this.newBoard(game);
-        this.whitePieces = getAllActivePieces(this.board, Color.WHITE);
-        this.blackPieces = getAllActivePieces(this.board, Color.BLACK);
+        this.whitePieces = this.getAllActivePieces(this.board, Color.WHITE);
+        this.blackPieces = this.getAllActivePieces(this.board, Color.BLACK);
         this.whiteMoves = this.getMoves(this.whitePieces);
         this.blackMoves = this.getMoves(this.blackPieces);
         this.whitePlayer = new WhitePlayer(this, this.whiteMoves, this.blackMoves);
@@ -111,14 +111,6 @@ public class Board {
     }
 
     /**
-     * @param piece figurka pre ktoru chceme ziskat mozne tahy
-     * @return vrati vsetky mozne tahy pre danu figurku
-     */
-    public Collection<Move> getPieceMoves(final Piece piece) {
-        return piece.getMoves(this);
-    }
-
-    /**
      * @param pieces zoznam figuriek pre ktore chceme ziskat mozne tahy
      * @return vrati vsetky mozne tahy pre figurky v zozname
      */
@@ -182,13 +174,6 @@ public class Board {
      * @return vsetky cierne figurky
      */
     public Collection<Piece> getBlackPieces() {
-        return this.blackPieces;
-    }
-
-    public Collection<Piece> getColorPieces(final Color color) {
-        if (color == Color.WHITE) {
-            return this.whitePieces;
-        }
         return this.blackPieces;
     }
 

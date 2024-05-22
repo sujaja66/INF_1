@@ -40,8 +40,8 @@ public class Bishop extends Piece {
     public Collection<Move> getMoves(final Board board) {
         final List<Move> posibleMoves = new ArrayList<>();
         int finalPosition;
-        final int x = this.position / 8;
-        final int y = this.position % 8;
+        final int x = this.getPosition() / 8;
+        final int y = this.getPosition() % 8;
         final int[] dx = { 1, 1, -1, -1 };
         final int[] dy = { 1, -1, -1, 1 };
         for (int i = 0; i < 4; i++) {
@@ -49,19 +49,16 @@ public class Bishop extends Piece {
                 final int nextX = x + j * dx[i];
                 final int nextY = y + j * dy[i];
                 if (nextX >= 0 && nextX < 8 && nextY >= 0 && nextY < 8) {
-                    final int v = nextX * 8 + nextY;
-                    if (v >= 0 && v < 64) {
-                        finalPosition = nextX * 8 + nextY;
-                        final Square finalSquare = board.getSquare(finalPosition);
-                        final Piece figurka = finalSquare.getPiece();
-                        if (finalSquare.isFree()) {
-                            posibleMoves.add(new Move(board, this, finalPosition, null, null));
-                        } else if (this.color != figurka.getColor()) {
-                            posibleMoves.add(new Move(board, this, finalPosition, finalSquare.getPiece(), null));
-                            j = 8;
-                        } else {
-                            j = 8;
-                        }
+                    finalPosition = nextX * 8 + nextY;
+                    final Square finalSquare = board.getSquare(finalPosition);
+                    final Piece figurka = finalSquare.getPiece();
+                    if (finalSquare.isFree()) {
+                        posibleMoves.add(new Move(board, this, finalPosition, null, null));
+                    } else if (this.getColor() != figurka.getColor()) {
+                        posibleMoves.add(new Move(board, this, finalPosition, finalSquare.getPiece(), null));
+                        break;
+                    } else {
+                        break;
                     }
                 }
             }
@@ -74,15 +71,6 @@ public class Bishop extends Piece {
      */
     @Override
     public String toString() {
-        return this.color.toString() + this.pieceType.toString();
+        return this.getColor().toString() + this.getPieceType().toString();
     }
-
-    /**
-     * @return skrátená reťazcová reprezentácia figúry
-     */
-    @Override
-    public String toStringMini() {
-        return this.color.toStringMini() + this.pieceType.toStringMini();
-    }
-
 }

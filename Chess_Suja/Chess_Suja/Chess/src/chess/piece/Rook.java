@@ -44,8 +44,8 @@ public class Rook extends Piece {
     public Collection<Move> getMoves(final Board board) {
         final List<Move> possibleMove = new ArrayList<>();
         int finalPosition = 0;
-        final int x = this.position / 8;
-        final int y = this.position % 8;
+        final int x = this.getPosition() / 8;
+        final int y = this.getPosition() % 8;
         final int[] dx = { 1, -1, 0, 0 };
         final int[] dy = { 0, 0, -1, 1 };
         for (int i = 0; i < 4; i++) {
@@ -59,11 +59,11 @@ public class Rook extends Piece {
                         final Square finalSquare = board.getSquare(finalPosition);
                         if (finalSquare.isFree()) {
                             possibleMove.add(new Move(board, this, finalPosition, null, null));
-                        } else if (this.color != finalSquare.getPiece().getColor()) {
+                        } else if (this.getColor() != finalSquare.getPiece().getColor()) {
                             possibleMove.add(new Move(board, this, finalPosition, finalSquare.getPiece(), null));
-                            j = 8;
+                            break;
                         } else {
-                            j = 8;
+                            break;
                         }
 
                     }
@@ -78,18 +78,10 @@ public class Rook extends Piece {
      */
     @Override
     public String toString() {
-        return this.color.toString() + this.pieceType.toString();
-    }
-
-    /**
-     * @return skrátená reťazcová reprezentácia veže
-     */
-    @Override
-    public String toStringMini() {
-        return this.color.toStringMini() + this.pieceType.toStringMini();
+        return this.getColor().toString() + this.getPieceType().toString();
     }
 
     public boolean getHasMoved() {
-        return hasMoved;
+        return this.hasMoved;
     }
 }

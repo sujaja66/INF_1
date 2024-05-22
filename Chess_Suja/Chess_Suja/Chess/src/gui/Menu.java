@@ -10,7 +10,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * This class represents the game menu in JavaFX.
+ * GUI trieda pre zobrazenie menu
  */
 public class Menu extends VBox {
     private Label menuHeader;
@@ -21,14 +21,13 @@ public class Menu extends VBox {
     private Label scoreLabel;
     private int score1;
     private int score2;
-
-    private final ChessGame game; // Reference to the ChessGame for callbacks
+    private final ChessGame game;
     private Button settingsButton;
 
     /**
-     * Constructor for the menu.
+     * konstruktor v ktorom nastavime vlastnosti celeho menu
      * 
-     * @param game The game instance this menu belongs to.
+     * @param game
      */
     public Menu(final ChessGame game) {
         this.game = game;
@@ -41,6 +40,11 @@ public class Menu extends VBox {
 
     }
 
+    /**
+     * nastavenie menu po skonceni hry
+     * 
+     * @param board - aktualna hracia doska
+     */
     public void endGame(final Board board) {
         this.getChildren().clear();
         if (board.getCurrentPlayer().isCheck()) {
@@ -65,17 +69,20 @@ public class Menu extends VBox {
         this.playAgainButton.setVisible(true);
     }
 
-    public void reset() {
-        this.playAgainButton.setVisible(false);
-        this.getChildren().setAll(this.menuHeader, this.newGameButton, this.scoreLabel);
-    }
-
+    /**
+     * resetuje score pre nohu hru
+     */
     public void resetScore() {
         this.score1 = 0;
         this.score2 = 0;
         this.scoreLabel.setText("Score: " + this.score1 + " : " + this.score2);
     }
 
+    /**
+     * vypis menu po vyprsani casu
+     * 
+     * @param isWhite - farba hraca ktory prehral
+     */
     public void timerEnd(final boolean isWhite) {
         this.getChildren().clear();
         this.endGameLabel.setText("Game Over");
@@ -87,11 +94,14 @@ public class Menu extends VBox {
             this.endGameStatus = new Label("White player won on time");
         }
         this.scoreLabel.setText("Score: " + this.score1 + " : " + this.score2);
-        this.getChildren().addAll(this.endGameLabel, this.endGameStatus, 
+        this.getChildren().addAll(this.endGameLabel, this.endGameStatus,
                 this.scoreLabel, this.playAgainButton, this.newGameButton);
         this.playAgainButton.setVisible(true);
     }
 
+    /**
+     * inicializuje vsetky komponenty
+     */
     private void initComponents() {
         this.score1 = 0;
         this.score2 = 0;
@@ -103,18 +113,18 @@ public class Menu extends VBox {
         this.endGameLabel.setFont(Font.font("Calibri", FontWeight.BOLD, 30));
 
         this.newGameButton = new Button("New Game");
-        this.newGameButton.setOnAction(e -> game.startNewGame());
+        this.newGameButton.setOnAction(e -> this.game.startNewGame());
 
         this.playAgainButton = new Button("Play Again");
-        this.playAgainButton.setOnAction(e -> game.restartGame());
+        this.playAgainButton.setOnAction(e -> this.game.restartGame());
 
         this.settingsButton = new Button("Settings");
-        this.settingsButton.setOnAction(e -> game.settings());
+        this.settingsButton.setOnAction(e -> this.game.settings());
 
-        this.scoreLabel.setText("Score: " + score1 + " : " + score2);
+        this.scoreLabel.setText("Score: " + this.score1 + " : " + this.score2);
         this.scoreLabel.setFont(Font.font("Calibri", FontWeight.BOLD, 20));
 
-        this.getChildren().addAll(this.menuHeader, this.newGameButton, 
+        this.getChildren().addAll(this.menuHeader, this.newGameButton,
                 this.settingsButton, this.scoreLabel, this.playAgainButton);
         this.playAgainButton.setVisible(false);
     }

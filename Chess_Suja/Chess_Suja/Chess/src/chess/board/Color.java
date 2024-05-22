@@ -136,12 +136,13 @@ public enum Color {
     private final int direction;
     private final String name;
     private final String nameMini;
-    private String nameEnd;
+    private final String nameEnd;
 
     Color() {
         this.direction = this.getDirection();
         this.name = this.toString();
         this.nameMini = this.toStringMini();
+        this.nameEnd = this.toStringEndGame();
     }
 
     /**
@@ -187,7 +188,7 @@ public enum Color {
      * @param blackPlayer hráč s čiernymi figúrkami
      * @return hráč s figúrkami danej farby
      */
-    public abstract Player choosePlayer(final WhitePlayer whitePlayer, final BlackPlayer blackPlayer);
+    public abstract Player choosePlayer(WhitePlayer whitePlayer, BlackPlayer blackPlayer);
 
     /**
      * Vráti súpera pre farbu.
@@ -196,5 +197,5 @@ public enum Color {
      * @param blackPlayer hráč s čiernymi figúrkami
      * @return hráč s figúrkami opačnej farby
      */
-    public abstract Player getOponent(final WhitePlayer whitePlayer, final BlackPlayer blackPlayer);
+    public abstract Player getOponent(WhitePlayer whitePlayer, BlackPlayer blackPlayer);
 }

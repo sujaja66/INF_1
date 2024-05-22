@@ -10,9 +10,9 @@ import chess.move.Move;
  * Abstraktná trieda reprezentujúca šachovú figúru.
  */
 public abstract class Piece {
-    protected PieceType pieceType;
-    protected int position;
-    protected Color color;
+    private PieceType pieceType;
+    private int position;
+    private Color color;
 
     /**
      * Konštruktor pre vytvorenie novej šachovej figúry.
@@ -54,7 +54,7 @@ public abstract class Piece {
      * @param board šachovnica
      * @return kolekcia možných ťahov figúry
      */
-    public abstract Collection<Move> getMoves(final Board board);
+    public abstract Collection<Move> getMoves(Board board);
 
     /**
      * Abstraktná metóda
@@ -70,12 +70,4 @@ public abstract class Piece {
      * @return reprezentácia figúry vo forme reťazca
      */
     public abstract String toString();
-
-    /**
-     * Abstraktná metóda
-     * 
-     * @return skratka reprezentácie figúry
-     */
-    public abstract String toStringMini();
-
 }

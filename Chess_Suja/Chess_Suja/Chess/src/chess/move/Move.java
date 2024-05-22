@@ -69,13 +69,6 @@ public class Move {
     }
 
     /**
-     * @return odobratý kúsok
-     */
-    public Piece getTakenPiece() {
-        return this.takenPiece;
-    }
-
-    /**
      * @return nová šachovnica po vykonaní ťahu
      */
     public Board execute() {
@@ -100,7 +93,7 @@ public class Move {
             game.setPiece(this.newPiece);
         }
         if (this.castle) {
-            game.removePiece(oldRook);
+            game.removePiece(this.oldRook);
         }
         this.castle = false;
 

@@ -22,7 +22,7 @@ public class Knight extends Piece {
     public Knight(final Color color, final int position) {
         super(PieceType.KNIGHT, position, color);
     }
-    
+
     /**
      * @param move ťah koňa
      * @return nový kôň
@@ -40,8 +40,8 @@ public class Knight extends Piece {
     public Collection<Move> getMoves(final Board board) {
         final List<Move> posibleMove = new ArrayList<>();
         int finalPosition;
-        final int x = this.position / 8;
-        final int y = this.position % 8;
+        final int x = this.getPosition() / 8;
+        final int y = this.getPosition() % 8;
         final int[] dx = { 2, 1, -1, -2, -2, -1, 1, 2 };
         final int[] dy = { 1, 2, 2, 1, -1, -2, -2, -1 };
         for (int i = 0; i < 8; i++) {
@@ -53,7 +53,7 @@ public class Knight extends Piece {
                 final Piece piece = finalSquare.getPiece();
                 if (finalSquare.isFree()) {
                     posibleMove.add(new Move(board, this, finalPosition, null, null));
-                } else if (this.color != piece.getColor()) {
+                } else if (this.getColor() != piece.getColor()) {
                     posibleMove.add(new Move(board, this, finalPosition, finalSquare.getPiece(), null));
                 }
             }
@@ -67,15 +67,6 @@ public class Knight extends Piece {
      */
     @Override
     public String toString() {
-        return this.color.toString() + this.pieceType.toString();
+        return this.getColor().toString() + this.getPieceType().toString();
     }
-
-    /**
-     * @return skrátená reťazcová reprezentácia veže
-     */
-    @Override
-    public String toStringMini() {
-        return this.color.toStringMini() + this.pieceType.toStringMini();
-    }
-
 }
