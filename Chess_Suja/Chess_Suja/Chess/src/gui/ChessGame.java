@@ -59,8 +59,8 @@ public class ChessGame extends Application {
     public void start(final Stage primaryStage) {
         primaryStage.setTitle("Chess");
 
-        final Image icon = new Image("file:Assets/icon.png");
-        primaryStage.getIcons().add(icon);
+        // final Image icon = new Image("file:Assets/icon.png");
+        // primaryStage.getIcons().add(icon);
 
         this.lightSquare = "#ffffff";
         this.darkSquare = "#106040";
